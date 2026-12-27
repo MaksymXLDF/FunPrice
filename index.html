@@ -5,7 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080808">
+
 <title>FunPrice</title>
+
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
@@ -54,21 +56,16 @@ header {
   border-radius: 20px;
 }
 
+/* СТОРІНКИ */
+
 .view {
   display: block;
-  animation: appear .2s ease;
+  animation: none;
 }
 
 .hidden {
   display: none !important;
 }
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Заголовки */
 
 .welcome {
   margin-bottom: 30px;
@@ -91,7 +88,7 @@ header {
   margin-bottom: 8px;
 }
 
-/* Замовлення */
+/* ЗАМОВЛЕННЯ */
 
 .orders-description {
   margin-bottom: 25px;
@@ -220,8 +217,8 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
-  color: #000;
+  background: white;
+  color: black;
   border-radius: 50%;
   font-size: 10px;
   font-weight: 800;
@@ -235,7 +232,7 @@ header {
   line-height: 1.6;
 }
 
-/* Профіль */
+/* ПРОФІЛЬ */
 
 .profile-card {
   background: #171717;
@@ -256,7 +253,7 @@ header {
   font-size: 13px;
 }
 
-/* Нижня навігація */
+/* НИЖНЯ НАВІГАЦІЯ */
 
 .bottom-nav {
   position: fixed;
@@ -325,11 +322,11 @@ header {
   stroke-linejoin: round;
 }
 
+/* ЧАТ */
+
 body.chat-open .bottom-nav {
   display: none;
 }
-
-/* Вікно чату */
 
 .chat-screen {
   position: fixed;
@@ -404,7 +401,7 @@ body.chat-open .bottom-nav {
   font-weight: 650;
 }
 
-/* Повідомлення */
+/* ПОВІДОМЛЕННЯ */
 
 .messages {
   flex: 1;
@@ -458,7 +455,7 @@ body.chat-open .bottom-nav {
   margin-top: 5px;
 }
 
-/* Поле відправки */
+/* ВІДПРАВКА */
 
 .composer {
   display: flex;
@@ -524,9 +521,12 @@ footer {
 </header>
 
 <!-- ПРОПОЗИЦІЇ -->
+
 <section class="view" id="offers">
+
   <div class="welcome">
     <h1>Привіт! 👋</h1>
+
     <p class="description">
       Ласкаво просимо до FunPrice.<br>
       Обирай, що тебе цікавить.
@@ -536,9 +536,11 @@ footer {
   <p class="description">
     Тут незабаром з'являться пропозиції продавців.
   </p>
+
 </section>
 
-<!-- МОЇ ЗАМОВЛЕННЯ -->
+<!-- ЗАМОВЛЕННЯ -->
+
 <section class="view hidden" id="orders">
 
   <h1 class="page-title">Мої замовлення</h1>
@@ -548,15 +550,23 @@ footer {
   </p>
 
   <div class="order-tabs">
-    <button class="order-tab active" id="purchasesTab"
-      type="button" onclick="setOrderType('purchases')">
+
+    <button
+      class="order-tab active"
+      id="purchasesTab"
+      type="button"
+      onclick="setOrderType('purchases')">
       Покупки
     </button>
 
-    <button class="order-tab" id="salesTab"
-      type="button" onclick="setOrderType('sales')">
+    <button
+      class="order-tab"
+      id="salesTab"
+      type="button"
+      onclick="setOrderType('sales')">
       Продажі
     </button>
+
   </div>
 
   <div class="list-heading">
@@ -569,15 +579,21 @@ footer {
 </section>
 
 <!-- ПРОФІЛЬ -->
+
 <section class="view hidden" id="profile">
 
   <h1 class="page-title">Мій профіль</h1>
 
   <div class="profile-card">
-    <div class="profile-name" id="userName">Користувач</div>
+
+    <div class="profile-name" id="userName">
+      Користувач
+    </div>
+
     <div class="profile-username" id="userUsername">
       Telegram користувач
     </div>
+
   </div>
 
 </section>
@@ -586,80 +602,124 @@ footer {
 
 </div>
 
-<!-- ОКРЕМИЙ ЕКРАН ЧАТУ -->
+<!-- ЕКРАН ЧАТУ -->
+
 <section class="chat-screen hidden" id="chatScreen">
 
   <div class="chat-header">
 
-    <button class="back-button" type="button"
-      onclick="closeChat()">‹</button>
+    <button
+      class="back-button"
+      type="button"
+      onclick="closeChat()">
+      ‹
+    </button>
 
     <div class="avatar" id="chatAvatar">A</div>
 
     <div class="chat-header-info">
-      <div class="chat-header-name" id="chatName">Користувач</div>
-      <div class="chat-header-type" id="chatType">Чат FunPrice</div>
+
+      <div class="chat-header-name" id="chatName">
+        Користувач
+      </div>
+
+      <div class="chat-header-type" id="chatType">
+        Чат FunPrice
+      </div>
+
     </div>
 
   </div>
 
   <div class="product-info">
+
     <div class="product-info-label" id="productLabel">
       Що ти хотів купити
     </div>
+
     <div class="product-info-title" id="productTitle">
       Назва пропозиції
     </div>
+
   </div>
 
   <div class="messages" id="messages"></div>
 
   <form class="composer" id="messageForm">
-    <input class="message-input" id="messageInput"
-      type="text" placeholder="Повідомлення..." autocomplete="off">
 
-    <button class="send-button" type="submit">➤</button>
+    <input
+      class="message-input"
+      id="messageInput"
+      type="text"
+      placeholder="Повідомлення..."
+      autocomplete="off">
+
+    <button class="send-button" type="submit">
+      ➤
+    </button>
+
   </form>
 
 </section>
 
 <!-- НИЖНЯ НАВІГАЦІЯ -->
+
 <nav class="bottom-nav">
+
   <div class="nav-inner">
 
     <div class="nav-indicator" id="indicator"></div>
 
-    <button class="nav-button active" type="button"
+    <button
+      class="nav-button active"
+      type="button"
       onclick="switchTab('offers', 0, this)">
+
       <svg viewBox="0 0 24 24">
         <path d="M3 7h18l-2 14H5L3 7Z"/>
         <path d="M8 9V6a4 4 0 0 1 8 0v3"/>
       </svg>
+
       Пропозиції
+
     </button>
 
-    <button class="nav-button" type="button"
+    <button
+      class="nav-button"
+      type="button"
       onclick="switchTab('orders', 1, this)">
+
       <svg viewBox="0 0 24 24">
         <path d="M7 3h10l4 4v14H3V3h4Z"/>
         <path d="M7 3v5h10V3M7 13h10M7 17h7"/>
       </svg>
+
       Замовлення
+
     </button>
 
-    <button class="nav-button" type="button"
+    <button
+      class="nav-button"
+      type="button"
       onclick="switchTab('profile', 2, this)">
+
       <svg viewBox="0 0 24 24">
         <circle cx="12" cy="8" r="4"/>
         <path d="M4 21a8 8 0 0 1 16 0"/>
       </svg>
+
       Профіль
+
     </button>
 
   </div>
+
 </nav>
 
 <script>
+
+/* TELEGRAM */
+
 const tg = window.Telegram?.WebApp;
 
 if (tg) {
@@ -670,17 +730,18 @@ if (tg) {
 
   if (user) {
     document.getElementById('userName').textContent =
-      [user.first_name, user.last_name].filter(Boolean).join(' ');
+      [user.first_name, user.last_name]
+        .filter(Boolean)
+        .join(' ');
 
     document.getElementById('userUsername').textContent =
-      user.username ? '@' + user.username : 'Telegram користувач';
+      user.username
+        ? '@' + user.username
+        : 'Telegram користувач';
   }
 }
 
-/*
-  ДЕМОНСТРАЦІЙНІ ЧАТИ.
-  Поки що це приклади для перевірки інтерфейсу.
-*/
+/* ДЕМОНСТРАЦІЙНІ ЧАТИ */
 
 const purchases = [
   {
@@ -779,34 +840,73 @@ const sales = [
 
 let activeOrderType = 'purchases';
 let activeChat = null;
-let activeChatType = null;
 let currentTab = 0;
 
+/* ШВИДКА НАВІГАЦІЯ */
+
 function switchTab(page, index, button) {
-  closeChatWithoutBack();
 
-  document.querySelectorAll('.view').forEach(section => {
-    section.classList.add('hidden');
-  });
+  const target = document.getElementById(page);
+  const current = document.querySelector('.view:not(.hidden)');
+  const chatScreen = document.getElementById('chatScreen');
 
-  document.getElementById(page).classList.remove('hidden');
+  if (!target) return;
+
+  if (
+    current === target &&
+    chatScreen.classList.contains('hidden')
+  ) {
+    return;
+  }
+
+  // Закриваємо чат, якщо він відкритий
+
+  if (!chatScreen.classList.contains('hidden')) {
+
+    chatScreen.classList.add('hidden');
+    document.body.classList.remove('chat-open');
+
+    activeChat = null;
+
+    if (tg?.BackButton) {
+      tg.BackButton.hide();
+    }
+  }
+
+  // Миттєве перемикання сторінок
+
+  if (current && current !== target) {
+    current.classList.add('hidden');
+  }
+
+  target.classList.remove('hidden');
 
   document.querySelectorAll('.nav-button').forEach(btn => {
     btn.classList.remove('active');
   });
 
   button.classList.add('active');
+
   currentTab = index;
 
   document.getElementById('indicator').style.transform =
     `translateX(${index * 100}%)`;
+
+  // Список чатів створюється тільки при вході в замовлення
+
+  if (page === 'orders') {
+    renderChats();
+  }
 
   if (tg?.HapticFeedback) {
     tg.HapticFeedback.selectionChanged();
   }
 }
 
+/* ПОКУПКИ / ПРОДАЖІ */
+
 function setOrderType(type) {
+
   activeOrderType = type;
 
   document.getElementById('purchasesTab')
@@ -818,22 +918,29 @@ function setOrderType(type) {
   renderChats();
 }
 
+/* ПОТОЧНИЙ ЧАС */
+
 function formatNow() {
+
   return new Date().toLocaleTimeString('uk-UA', {
     hour: '2-digit',
     minute: '2-digit'
   });
+
 }
 
+/* СПИСОК ЧАТІВ */
+
 function renderChats() {
+
   const list = document.getElementById('chatList');
+
   list.innerHTML = '';
 
   const source = activeOrderType === 'purchases'
     ? purchases
     : sales;
 
-  // Сортування за останньою активністю та максимум 20 чатів.
   const recentChats = [...source]
     .sort((a, b) => b.updatedAt - a.updatedAt)
     .slice(0, 20);
@@ -842,50 +949,64 @@ function renderChats() {
     `${recentChats.length} / 20`;
 
   if (recentChats.length === 0) {
+
     list.innerHTML =
       '<div class="empty-state">Поки що тут немає чатів.<br>Вони з’являться після початку спілкування.</div>';
+
     return;
   }
 
   recentChats.forEach(chat => {
+
     const row = document.createElement('button');
+
     row.type = 'button';
     row.className = 'chat-row';
 
     const avatar = document.createElement('div');
+
     avatar.className = 'avatar';
     avatar.textContent = chat.avatar;
 
     const content = document.createElement('div');
+
     content.className = 'chat-row-content';
 
     const name = document.createElement('div');
+
     name.className = 'chat-row-name';
     name.textContent = chat.name;
 
     const product = document.createElement('div');
+
     product.className = 'chat-row-product';
     product.textContent = chat.product;
 
     const last = document.createElement('div');
+
     last.className = 'chat-row-message';
     last.textContent = chat.lastMessage;
 
     content.append(name, product, last);
 
     const side = document.createElement('div');
+
     side.className = 'chat-row-side';
 
     const time = document.createElement('span');
+
     time.className = 'chat-time';
     time.textContent = chat.time;
 
     side.appendChild(time);
 
     if (chat.unread > 0) {
+
       const unread = document.createElement('span');
+
       unread.className = 'unread';
       unread.textContent = chat.unread;
+
       side.appendChild(unread);
     }
 
@@ -896,15 +1017,22 @@ function renderChats() {
     });
 
     list.appendChild(row);
+
   });
+
 }
 
-function openChat(chat, type) {
-  activeChat = chat;
-  activeChatType = type;
+/* ВІДКРИТТЯ ЧАТУ */
 
-  document.getElementById('chatName').textContent = chat.name;
-  document.getElementById('chatAvatar').textContent = chat.avatar;
+function openChat(chat, type) {
+
+  activeChat = chat;
+
+  document.getElementById('chatName').textContent =
+    chat.name;
+
+  document.getElementById('chatAvatar').textContent =
+    chat.avatar;
 
   document.getElementById('chatType').textContent =
     type === 'purchases'
@@ -922,48 +1050,69 @@ function openChat(chat, type) {
   chat.unread = 0;
 
   renderMessages();
+  renderChats();
 
-  document.getElementById('chatScreen').classList.remove('hidden');
+  document.getElementById('chatScreen')
+    .classList.remove('hidden');
+
   document.body.classList.add('chat-open');
 
   if (tg?.BackButton) {
     tg.BackButton.show();
   }
 
-  document.getElementById('messageInput').focus();
 }
 
+/* ПОВІДОМЛЕННЯ */
+
 function renderMessages() {
+
   const box = document.getElementById('messages');
+
   box.innerHTML = '';
 
   if (!activeChat) return;
 
   activeChat.messages.forEach(message => {
+
     const row = document.createElement('div');
-    row.className = 'message-row ' +
+
+    row.className =
+      'message-row ' +
       (message.from === 'me' ? 'mine' : 'theirs');
 
     const bubble = document.createElement('div');
+
     bubble.className = 'message-bubble';
 
     const text = document.createElement('span');
+
     text.textContent = message.text;
 
     const time = document.createElement('span');
+
     time.className = 'message-time';
     time.textContent = message.time;
 
     bubble.append(text, time);
+
     row.appendChild(bubble);
+
     box.appendChild(row);
+
   });
 
   box.scrollTop = box.scrollHeight;
+
 }
 
+/* ЗАКРИТТЯ ЧАТУ */
+
 function closeChatWithoutBack() {
-  document.getElementById('chatScreen').classList.add('hidden');
+
+  document.getElementById('chatScreen')
+    .classList.add('hidden');
+
   document.body.classList.remove('chat-open');
 
   if (tg?.BackButton) {
@@ -971,19 +1120,26 @@ function closeChatWithoutBack() {
   }
 
   activeChat = null;
+
 }
 
 function closeChat() {
+
   closeChatWithoutBack();
+
   renderChats();
+
 }
 
-document.getElementById('messageForm').addEventListener(
-  'submit',
-  event => {
+/* ВІДПРАВКА ДЕМО-ПОВІДОМЛЕНЬ */
+
+document.getElementById('messageForm')
+  .addEventListener('submit', event => {
+
     event.preventDefault();
 
     const input = document.getElementById('messageInput');
+
     const text = input.value.trim();
 
     if (!text || !activeChat) return;
@@ -1004,18 +1160,31 @@ document.getElementById('messageForm').addEventListener(
 
     renderMessages();
     renderChats();
-  }
-);
+
+  });
+
+/* TELEGRAM BACK BUTTON */
 
 if (tg?.BackButton) {
+
   tg.BackButton.onClick(() => {
+
     if (activeChat) {
       closeChat();
     }
+
   });
+
 }
 
-renderChats();
+/*
+  ВАЖЛИВО:
+  renderChats() тут більше НЕ викликається.
+
+  Список чатів завантажується тільки при вході
+  в розділ «Мої замовлення».
+*/
+
 </script>
 
 </body>
