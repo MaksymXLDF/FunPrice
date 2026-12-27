@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>FunPrice</title>
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #080808;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      padding: 28px 20px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 42px;
+    }
+
+    .logo {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+    }
+
+    .beta {
+      background: #202020;
+      color: #aaa;
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 20px;
+    }
+
+    .welcome {
+      margin-bottom: 30px;
+    }
+
+    .welcome h1 {
+      font-size: 28px;
+      letter-spacing: -1px;
+      margin-bottom: 9px;
+    }
+
+    .welcome p {
+      color: #888;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .menu-button {
+      width: 100%;
+      min-height: 76px;
+      background: #171717;
+      border: 1px solid #292929;
+      border-radius: 19px;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 17px;
+      text-align: left;
+      cursor: pointer;
+      transition: .15s ease;
+      font-family: inherit;
+    }
+
+    .menu-button:active {
+      transform: scale(.975);
+      background: #252525;
+    }
+
+    .button-icon {
+      width: 43px;
+      height: 43px;
+      border-radius: 13px;
+      background: #292929;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 20px;
+      margin-right: 15px;
+    }
+
+    .button-info {
+      flex: 1;
+    }
+
+    .button-title {
+      font-size: 16px;
+      font-weight: 650;
+      margin-bottom: 5px;
+    }
+
+    .button-description {
+      color: #888;
+      font-size: 12px;
+    }
+
+    .arrow {
+      color: #777;
+      font-size: 23px;
+    }
+
+    .view {
+      display: block;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .page-title {
+      font-size: 25px;
+      margin-bottom: 13px;
+      letter-spacing: -.7px;
+    }
+
+    .page-text {
+      color: #888;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .back-button {
+      width: 100%;
+      background: #171717;
+      border: 1px solid #292929;
+      color: white;
+      border-radius: 15px;
+      padding: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .profile-card {
+      background: #171717;
+      border: 1px solid #292929;
+      padding: 20px;
+      border-radius: 19px;
+      margin-bottom: 22px;
+    }
+
+    .profile-name {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .profile-username {
+      color: #888;
+      font-size: 13px;
+    }
+
+    footer {
+      margin-top: 45px;
+      text-align: center;
+      color: #555;
+      font-size: 11px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <header>
+      <div class="logo">FunPrice.</div>
+      <div class="beta">BETA</div>
+    </header>
+
+    <!-- ГОЛОВНА -->
+    <section class="view" id="home">
+
+      <div class="welcome">
+        <h1>Привіт! 👋</h1>
+        <p>Ласкаво просимо до FunPrice.<br>
+        Обирай, що тебе цікавить.</p>
+      </div>
+
+      <div class="menu">
+
+        <button class="menu-button" onclick="openPage('offers')">
+          <div class="button-icon">◈</div>
+          <div class="button-info">
+            <div class="button-title">Пропозиції</div>
+            <div class="button-description">Переглянути товари та послуги</div>
+          </div>
+          <div class="arrow">›</div>
+        </button>
+
+        <button class="menu-button" onclick="openPage('orders')">
+          <div class="button-icon">▤</div>
+          <div class="button-info">
+            <div class="button-title">Мої замовлення</div>
+            <div class="button-description">Переглянути свої замовлення</div>
+          </div>
+          <div class="arrow">›</div>
+        </button>
+
+        <button class="menu-button" onclick="openPage('profile')">
+          <div class="button-icon">●</div>
+          <div class="button-info">
+            <div class="button-title">Профіль</div>
+            <div class="button-description">Твій особистий кабінет</div>
+          </div>
+          <div class="arrow">›</div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ПРОПОЗИЦІЇ -->
+    <section class="view hidden" id="offers">
+      <h1 class="page-title">Пропозиції</h1>
+      <p class="page-text">
+        Тут будуть доступні пропозиції продавців FunPrice.
+        Скоро додамо товари!
+      </p>
+      <button class="back-button" onclick="goHome()">← Назад</button>
+    </section>
+
+    <!-- ЗАМОВЛЕННЯ -->
+    <section class="view hidden" id="orders">
+      <h1 class="page-title">Мої замовлення</h1>
+      <p class="page-text">
+        Тут відображатимуться твої покупки та активні замовлення.
+      </p>
+      <button class="back-button" onclick="goHome()">← Назад</button>
+    </section>
+
+    <!-- ПРОФІЛЬ -->
+    <section class="view hidden" id="profile">
+      <h1 class="page-title">Мій профіль</h1>
+
+      <div class="profile-card">
+        <div class="profile-name" id="userName">Користувач</div>
+        <div class="profile-username" id="userUsername">
+          Telegram
+        </div>
+      </div>
+
+      <button class="back-button" onclick="goHome()">← Назад</button>
+    </section>
+
+    <footer>
+      FUNPRICE © 2026
+    </footer>
+
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+
+    tg.ready();
+    tg.expand();
+
+    const user = tg.initDataUnsafe?.user;
+
+    if (user) {
+      document.getElementById('userName').textContent =
+        [user.first_name, user.last_name].filter(Boolean).join(' ');
+
+      document.getElementById('userUsername').textContent =
+        user.username ? '@' + user.username : 'Telegram користувач';
+    }
+
+    function openPage(page) {
+      document.querySelectorAll('.view').forEach(element => {
+        element.classList.add('hidden');
+      });
+
+      document.getElementById(page).classList.remove('hidden');
+    }
+
+    function goHome() {
+      document.querySelectorAll('.view').forEach(element => {
+        element.classList.add('hidden');
+      });
+
+      document.getElementById('home').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
