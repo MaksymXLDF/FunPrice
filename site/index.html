@@ -2614,6 +2614,25 @@ updateNav(offersNav);
     }
   }
 
+  async function loadConversationAvatar(conversationId, element) {
+    if (!conversationId || !element) return;
+    try {
+      const result = await call('getChatAvatar', { conversationId });
+      if (!result?.avatar || !element.isConnected) return;
+      const image = document.createElement('img');
+      image.alt = '';
+      image.src = result.avatar;
+      image.style.width = '100%';
+      image.style.height = '100%';
+      image.style.objectFit = 'cover';
+      image.style.borderRadius = 'inherit';
+      image.onerror = () => image.remove();
+      element.replaceChildren(image);
+    } catch (error) {
+      console.warn('FunPrice chat avatar:', error);
+    }
+  }
+
   async function loadLiveMessages() {
     if (!activeConversationId) return;
     const result = await call('getMessages',{conversationId:activeConversationId});
@@ -2658,6 +2677,7 @@ updateNav(offersNav);
         const avatar = document.createElement('div');
         avatar.className = 'avatar';
         avatar.textContent = (chat.otherUser?.name || 'U').slice(0,1).toUpperCase();
+        loadConversationAvatar(chat.id, avatar);
         const content = document.createElement('div');
         content.className = 'chat-row-content';
         const name = document.createElement('div');
@@ -2682,7 +2702,9 @@ updateNav(offersNav);
           activeLotForChat = {title:chat.lotTitle};
           await loadLiveMessages();
           document.getElementById('chatName').textContent = currentOtherUser?.name || chat.otherUser?.name || 'Користувач';
-          document.getElementById('chatAvatar').textContent = (currentOtherUser?.name || 'U').slice(0,1).toUpperCase();
+          const chatAvatar = document.getElementById('chatAvatar');
+          chatAvatar.textContent = (currentOtherUser?.name || 'U').slice(0,1).toUpperCase();
+          loadConversationAvatar(chat.id, chatAvatar);
           document.getElementById('chatType').textContent = activeOrderType === 'sales' ? 'Покупець' : 'Продавець';
           document.getElementById('productTitle').textContent = chat.lotTitle;
           document.getElementById('chatScreen').classList.remove('hidden');
