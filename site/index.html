@@ -2615,22 +2615,50 @@ updateNav(offersNav);
     }
   }
 
+  // Кеш аватарок зберігається між перемальовуваннями списку та кліками.
+  const conversationAvatarCache = new Map();
+  const conversationAvatarRequests = new Map();
+
+  function applyConversationAvatar(element, avatarUrl) {
+    const image = document.createElement('img');
+    image.alt = '';
+    image.src = avatarUrl;
+    image.style.width = '100%';
+    image.style.height = '100%';
+    image.style.objectFit = 'cover';
+    image.style.borderRadius = 'inherit';
+    image.onerror = () => image.remove();
+    element.replaceChildren(image);
+  }
+
   async function loadConversationAvatar(conversationId, element) {
     if (!conversationId || !element) return;
-    element.dataset.conversationId = String(conversationId);
+    const key = String(conversationId);
+    element.dataset.conversationId = key;
+
+    // Якщо аватар уже завантажувався, показуємо його відразу без мережевого запиту.
+    const cachedAvatar = conversationAvatarCache.get(key);
+    if (cachedAvatar) {
+      applyConversationAvatar(element, cachedAvatar);
+      return;
+    }
+
     try {
-      const result = await call('getChatAvatar', { conversationId });
-      if (!result?.avatar || !element.isConnected ||
-          element.dataset.conversationId !== String(conversationId)) return;
-      const image = document.createElement('img');
-      image.alt = '';
-      image.src = result.avatar;
-      image.style.width = '100%';
-      image.style.height = '100%';
-      image.style.objectFit = 'cover';
-      image.style.borderRadius = 'inherit';
-      image.onerror = () => image.remove();
-      element.replaceChildren(image);
+      // Одночасні перемальовування одного чату використовують один запит.
+      let request = conversationAvatarRequests.get(key);
+      if (!request) {
+        request = call('getChatAvatar', { conversationId })
+          .then(result => result?.avatar || null)
+          .finally(() => conversationAvatarRequests.delete(key));
+        conversationAvatarRequests.set(key, request);
+      }
+
+      const avatar = await request;
+      if (!avatar) return;
+
+      conversationAvatarCache.set(key, avatar);
+      if (!element.isConnected || element.dataset.conversationId !== key) return;
+      applyConversationAvatar(element, avatar);
     } catch (error) {
       console.warn('FunPrice chat avatar:', error);
     }
