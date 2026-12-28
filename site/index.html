@@ -2598,8 +2598,9 @@ updateNav(offersNav);
       activeLotForChat = lot;
       await loadLiveMessages();
       document.getElementById('chatName').textContent = lot.seller?.name || 'Продавець';
-      document.getElementById('chatAvatar').textContent =
-        (lot.seller?.name || 'U').slice(0,1).toUpperCase();
+      const chatAvatar = document.getElementById('chatAvatar');
+      chatAvatar.textContent = (lot.seller?.name || 'U').slice(0,1).toUpperCase();
+      loadConversationAvatar(activeConversationId, chatAvatar);
       document.getElementById('chatType').textContent = 'Продавець';
       document.getElementById('productTitle').textContent = lot.title;
       document.getElementById('productLabel').textContent = 'Пропозиція';
@@ -2616,9 +2617,11 @@ updateNav(offersNav);
 
   async function loadConversationAvatar(conversationId, element) {
     if (!conversationId || !element) return;
+    element.dataset.conversationId = String(conversationId);
     try {
       const result = await call('getChatAvatar', { conversationId });
-      if (!result?.avatar || !element.isConnected) return;
+      if (!result?.avatar || !element.isConnected ||
+          element.dataset.conversationId !== String(conversationId)) return;
       const image = document.createElement('img');
       image.alt = '';
       image.src = result.avatar;
