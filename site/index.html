@@ -1638,71 +1638,15 @@ function renderProfile() {
 
 function renderMyOffers() {
   const container = document.getElementById('myOffers');
-  const fragment = document.createDocumentFragment();
 
-  if (!myOffers.length) {
-    const empty = document.createElement('div');
-
-    empty.className = 'empty-offers';
-    empty.textContent = 'У тебе поки що немає пропозицій.';
-
-    container.replaceChildren(empty);
+  // Профіль показує тільки лоти, отримані з серверного getMyLots.
+  // Демонстраційні та локальні лоти більше не використовуються.
+  if (typeof window.loadFunPriceOwnLots === 'function') {
+    window.loadFunPriceOwnLots();
     return;
   }
 
-  myOffers.forEach(offer => {
-    const card = document.createElement('button');
-
-    card.type = 'button';
-    card.className = 'my-offer-card';
-
-    const top = document.createElement('div');
-    top.className = 'offer-card-top';
-
-    const category = document.createElement('span');
-    category.className = 'offer-category';
-    category.textContent = offer.gameName || offer.category;
-
-    const status = document.createElement('span');
-    status.className = 'demo-label';
-    status.textContent = offer.demo ? 'ДЕМО' : 'ЧЕРНЕТКА';
-
-    top.append(category, status);
-
-    const title = document.createElement('div');
-    title.className = 'offer-card-title';
-    title.textContent = offer.title;
-
-    const description = document.createElement('div');
-    description.className = 'offer-card-description';
-
-    description.textContent =
-      offer.description.slice(0, 100) +
-      (offer.description.length > 100 ? '...' : '');
-
-    const bottom = document.createElement('div');
-    bottom.className = 'offer-card-bottom';
-
-    const price = document.createElement('span');
-    price.className = 'offer-price';
-    price.textContent = offer.price || '';
-
-    const more = document.createElement('span');
-    more.className = 'offer-more';
-    more.textContent = 'Детальніше ›';
-
-    bottom.append(price, more);
-    card.append(top, title, description, bottom);
-
-    card.addEventListener('click', () => {
-      animateButton(card);
-      openOffer(offer.id);
-    });
-
-    fragment.appendChild(card);
-  });
-
-  container.replaceChildren(fragment);
+  container.textContent = 'Завантаження твоїх пропозицій…';
 }
 
 /* =====================================
@@ -2454,6 +2398,443 @@ updateNav(offersNav);
   const money = (minor, currency) => {
     const amount = (Number(minor || 0) / 100).toFixed(2);
     return currency === 'EUR' ? amount + ' €' : amount + ' 
+  };
+  const timeText = seconds => new Date(Number(seconds || 0) * 1000)
+    .toLocaleTimeString('uk-UA', {hour:'2-digit',minute:'2-digit'});
+  const safeText = value => String(value ?? '');
+
+  async function refreshProfile() {
+    try {
+      const result = await call('getProfile');
+      currentProfile = result.profile || null;
+      isAdminUser = result.isAdmin === true;
+      if (currentProfile) {
+        document.getElementById('profileName').textContent = currentProfile.name;
+        document.getElementById('profileUsername').textContent =
+          currentProfile.username || 'Telegram користувач';
+      }
+      if (isAdminUser) addAdminEntry();
+    } catch (error) {
+      console.warn('Profile API:', error);
+    }
+  }
+
+  function addAdminEntry() {
+    const nav = document.getElementById('navInner');
+    if (!nav || document.getElementById('adminNavButton')) return;
+    const button = document.createElement('button');
+    button.id = 'adminNavButton';
+    button.type = 'button';
+    button.className = 'nav-button hidden';
+    button.innerHTML = '<span style="font-size:20px">🛡</span><span>Модерація</span>';
+    button.addEventListener('click', () => {
+      animateButton(button);
+      supportExpanded = false;
+      document.getElementById('supportNav').classList.add('hidden');
+      document.getElementById('otherNav').classList.remove('hidden');
+      button.classList.add('hidden');
+      updateNav(document.getElementById('otherNav'));
+      openModeration();
+    });
+    nav.insertBefore(button, document.getElementById('otherNav'));
+  }
+
+  function renderMarketplace() {
+    const container = document.getElementById('marketplaceLots');
+    if (!container) return;
+    if (!marketLots.length) {
+      container.innerHTML = '<div class="empty-state">Поки що немає схвалених пропозицій. Створи перший лот у профілі.</div>';
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    for (const lot of marketLots) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'my-offer-card';
+      const top = document.createElement('div');
+      top.className = 'offer-card-top';
+      const category = document.createElement('span');
+      category.className = 'offer-category';
+      category.textContent = lot.gameName;
+      const seller = document.createElement('span');
+      seller.className = 'demo-label';
+      seller.textContent = lot.seller?.username || lot.seller?.name || 'Продавець';
+      top.append(category,seller);
+      const title = document.createElement('div');
+      title.className = 'offer-card-title';
+      title.textContent = lot.title;
+      const description = document.createElement('div');
+      description.className = 'offer-card-description';
+      description.textContent = lot.description;
+      const bottom = document.createElement('div');
+      bottom.className = 'offer-card-bottom';
+      const price = document.createElement('span');
+      price.className = 'offer-price';
+      price.textContent = money(lot.priceMinor,lot.currency);
+      const more = document.createElement('span');
+      more.className = 'offer-more';
+      more.textContent = 'Детальніше ›';
+      bottom.append(price,more);
+      card.append(top,title,description,bottom);
+      card.addEventListener('click',() => openLiveLot(lot));
+      fragment.appendChild(card);
+    }
+    container.replaceChildren(fragment);
+  }
+
+  async function loadMarketplace() {
+    const container = document.getElementById('marketplaceLots');
+    try {
+      const result = await call('getLots');
+      marketLots = Array.isArray(result.lots) ? result.lots : [];
+      renderMarketplace();
+    } catch (error) {
+      if (container) {
+        container.replaceChildren();
+        const message = document.createElement('div');
+        message.className = 'empty-state';
+        message.textContent = 'Не вдалося завантажити пропозиції: ' + error.message;
+        container.appendChild(message);
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'primary-button';
+        retry.textContent = 'Спробувати ще раз';
+        retry.addEventListener('click', loadMarketplace);
+        container.appendChild(retry);
+      }
+      console.error('Marketplace:', error);
+    }
+  }
+
+  function openLiveLot(lot) {
+    activeLotForChat = lot;
+    document.getElementById('detailCategory').textContent = lot.gameName;
+    document.getElementById('detailTitle').textContent = lot.title;
+    document.getElementById('detailPrice').textContent = money(lot.priceMinor,lot.currency);
+    document.getElementById('detailDescription').textContent = lot.description;
+    document.getElementById('detailSeller').textContent =
+      [lot.seller?.name,lot.seller?.username].filter(Boolean).join(' · ');
+    let contact = document.getElementById('contactSellerButton');
+    if (!contact) {
+      contact = document.createElement('button');
+      contact.id = 'contactSellerButton';
+      contact.className = 'primary-button';
+      contact.textContent = 'Написати продавцю';
+      document.querySelector('#offerDetailScreen .sub-body').appendChild(contact);
+    }
+    contact.onclick = () => startConversation(lot);
+    openSubScreen('offerDetailScreen');
+  }
+
+  async function startConversation(lot) {
+    try {
+      const result = await call('openChat',{lotId:lot.id});
+      activeConversationId = result.conversationId;
+      activeLotForChat = lot;
+      await loadLiveMessages();
+      document.getElementById('chatName').textContent = lot.seller?.name || 'Продавець';
+      document.getElementById('chatAvatar').textContent =
+        (lot.seller?.name || 'U').slice(0,1).toUpperCase();
+      document.getElementById('chatType').textContent = 'Продавець';
+      document.getElementById('productTitle').textContent = lot.title;
+      document.getElementById('productLabel').textContent = 'Пропозиція';
+      document.getElementById('chatScreen').classList.remove('hidden');
+      document.body.classList.add('chat-open');
+      if (activeSubScreen) closeSubScreen();
+      if (chatRefreshTimer) clearInterval(chatRefreshTimer);
+      chatRefreshTimer = setInterval(() => loadLiveMessages().catch(()=>{}),5000);
+      tgApp?.BackButton?.show();
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  async function loadLiveMessages() {
+    if (!activeConversationId) return;
+    const result = await call('getMessages',{conversationId:activeConversationId});
+    currentOtherUser = result.otherUser;
+    const box = document.getElementById('messages');
+    const fragment = document.createDocumentFragment();
+    for (const message of result.messages || []) {
+      const row = document.createElement('div');
+      row.className = 'message-row ' + (message.isMine ? 'mine' : 'theirs');
+      const bubble = document.createElement('div');
+      bubble.className = 'message-bubble';
+      const body = document.createElement('span');
+      body.textContent = message.body;
+      const time = document.createElement('span');
+      time.className = 'message-time';
+      time.textContent = timeText(message.createdAt);
+      bubble.append(body,time);
+      row.appendChild(bubble);
+      fragment.appendChild(row);
+    }
+    box.replaceChildren(fragment);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  async function loadLiveChats() {
+    const list = document.getElementById('chatList');
+    try {
+      const result = await call('getChats',{side:activeOrderType});
+      const chats = result.chats || [];
+      list.replaceChildren();
+      if (!chats.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'Поки що немає чатів.';
+        list.appendChild(empty);
+        return;
+      }
+      for (const chat of chats) {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'chat-row';
+        const avatar = document.createElement('div');
+        avatar.className = 'avatar';
+        avatar.textContent = (chat.otherUser?.name || 'U').slice(0,1).toUpperCase();
+        const content = document.createElement('div');
+        content.className = 'chat-row-content';
+        const name = document.createElement('div');
+        name.className = 'chat-row-name';
+        name.textContent = chat.otherUser?.name || 'Користувач';
+        const product = document.createElement('div');
+        product.className = 'chat-row-product';
+        product.textContent = chat.lotTitle;
+        const last = document.createElement('div');
+        last.className = 'chat-row-message';
+        last.textContent = chat.lastMessage || 'Почніть спілкування';
+        content.append(name,product,last);
+        const side = document.createElement('div');
+        side.className = 'chat-row-side';
+        const time = document.createElement('span');
+        time.className = 'chat-time';
+        time.textContent = timeText(chat.lastMessageAt);
+        side.appendChild(time);
+        row.append(avatar,content,side);
+        row.onclick = async () => {
+          activeConversationId = chat.id;
+          activeLotForChat = {title:chat.lotTitle};
+          await loadLiveMessages();
+          document.getElementById('chatName').textContent = currentOtherUser?.name || chat.otherUser?.name || 'Користувач';
+          document.getElementById('chatAvatar').textContent = (currentOtherUser?.name || 'U').slice(0,1).toUpperCase();
+          document.getElementById('chatType').textContent = activeOrderType === 'sales' ? 'Покупець' : 'Продавець';
+          document.getElementById('productTitle').textContent = chat.lotTitle;
+          document.getElementById('chatScreen').classList.remove('hidden');
+          document.body.classList.add('chat-open');
+          if (chatRefreshTimer) clearInterval(chatRefreshTimer);
+          chatRefreshTimer = setInterval(() => loadLiveMessages().catch(()=>{}),5000);
+          tgApp?.BackButton?.show();
+        };
+        list.appendChild(row);
+      }
+    } catch (error) {
+      list.textContent = error.message;
+    }
+  }
+
+  async function loadOwnLots() {
+    try {
+      const result = await call('getMyLots');
+      ownLots = result.lots || [];
+      const container = document.getElementById('myOffers');
+      container.replaceChildren();
+      if (!ownLots.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'У тебе поки що немає лотів.';
+        container.appendChild(empty);
+        return;
+      }
+      for (const lot of ownLots) {
+        const card = document.createElement('div');
+        card.className = 'my-offer-card';
+        const top = document.createElement('div');
+        top.className = 'offer-card-top';
+        const game = document.createElement('span');
+        game.className = 'offer-category';
+        game.textContent = lot.gameName;
+        const status = document.createElement('span');
+        status.className = 'demo-label';
+        status.textContent = ({pending:'НА МОДЕРАЦІЇ',approved:'АКТИВНИЙ',rejected:'ВІДХИЛЕНО',deleted:'ВИДАЛЕНО'})[lot.status] || lot.status;
+        top.append(game,status);
+        const title = document.createElement('div');
+        title.className = 'offer-card-title';
+        title.textContent = lot.title;
+        const price = document.createElement('div');
+        price.className = 'offer-price';
+        price.textContent = money(lot.priceMinor,lot.currency);
+        card.append(top,title,price);
+        if (lot.moderationNote) {
+          const note = document.createElement('p');
+          note.className = 'offer-card-description';
+          note.textContent = 'Причина: ' + lot.moderationNote;
+          card.appendChild(note);
+        }
+        container.appendChild(card);
+      }
+    } catch (error) {
+      const container = document.getElementById('myOffers');
+      if (container) {
+        container.replaceChildren();
+        const message = document.createElement('div');
+        message.className = 'empty-state';
+        message.textContent = 'Не вдалося завантажити твої лоти: ' + error.message;
+        container.appendChild(message);
+      }
+      console.error('Own lots:',error);
+    }
+  }
+
+  async function openModeration() {
+    try {
+      const result = await call('moderateLots',{action:'list'});
+      const stats = document.getElementById('moderationStats');
+      stats.textContent = 'Усього: '+result.stats.total+' · Очікують: '+result.stats.pending+' · Схвалено: '+result.stats.approved+' · Відхилено: '+result.stats.rejected+' · Видалено: '+result.stats.deleted;
+      const container = document.getElementById('moderationLots');
+      container.replaceChildren();
+      for (const lot of result.lots.filter(x=>x.status==='pending')) {
+        const card = document.createElement('div');
+        card.className = 'my-offer-card';
+        const title = document.createElement('div');
+        title.className = 'offer-card-title';
+        title.textContent = lot.title+' — '+money(lot.priceMinor,lot.currency);
+        const desc = document.createElement('p');
+        desc.className = 'offer-card-description';
+        desc.textContent = lot.gameName+' · '+lot.seller+'\n'+lot.description;
+        const approve = document.createElement('button');
+        approve.className = 'primary-button';
+        approve.textContent = 'Схвалити';
+        approve.onclick = () => moderate(lot.id,'approve');
+        const reject = document.createElement('button');
+        reject.className = 'primary-button';
+        reject.style.marginTop = '8px';
+        reject.textContent = 'Відхилити';
+        reject.onclick = () => moderate(lot.id,'reject');
+        const del = document.createElement('button');
+        del.className = 'primary-button';
+        del.style.marginTop = '8px';
+        del.textContent = 'Видалити';
+        del.onclick = () => moderate(lot.id,'delete');
+        card.append(title,desc,approve,reject,del);
+        container.appendChild(card);
+      }
+      if (!container.children.length) container.textContent = 'Немає лотів на модерації.';
+      openSubScreen('moderationScreen');
+    } catch (error) {
+      alert(error.message);
+    }
+  }
+
+  async function moderate(lotId,action) {
+    try {
+      await call('moderateLots',{action,lotId});
+      await openModeration();
+      await loadMarketplace();
+      await loadOwnLots();
+    } catch (error) { alert(error.message); }
+  }
+
+  document.getElementById('createLotForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const error = document.getElementById('lotFormError');
+    const button = event.currentTarget.querySelector('button[type=submit]');
+    error.classList.add('hidden');
+    button.disabled = true;
+    try {
+      const result = await call('createLot',{
+        gameName:document.getElementById('lotGame').value.trim(),
+        title:document.getElementById('lotTitle').value.trim(),
+        description:document.getElementById('lotDescription').value.trim(),
+        priceAmount:document.getElementById('lotPrice').value,
+        currency:document.getElementById('lotCurrency').value
+      });
+      event.currentTarget.reset();
+      closeSubScreen();
+      document.getElementById('profileNotice').textContent = result.message || 'Лот надіслано на модерацію.';
+      document.getElementById('profileNotice').classList.remove('hidden');
+      await loadOwnLots();
+      switchTab('profile');
+    } catch (err) {
+      error.textContent = err.message;
+      error.classList.remove('hidden');
+    } finally { button.disabled = false; }
+  },true);
+
+  document.getElementById('messageForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const input = document.getElementById('messageInput');
+    const body = input.value.trim();
+    if (!body || !activeConversationId) return;
+    const button = document.getElementById('sendButton');
+    button.disabled = true;
+    try {
+      await call('sendMessage',{conversationId:activeConversationId,body});
+      input.value = '';
+      await loadLiveMessages();
+      await loadLiveChats();
+    } catch (err) { alert(err.message); }
+    finally { button.disabled = false; }
+  },true);
+
+  window.renderChats = loadLiveChats;
+  window.loadFunPriceOwnLots = loadOwnLots;
+  window.renderProfile = () => { loadOwnLots(); };
+  window.openModeration = openModeration;
+
+  window.toggleOther = function() {
+    animateButton(otherNav);
+    const adminButton = document.getElementById('adminNavButton');
+    if (supportExpanded) {
+      supportExpanded = false;
+      supportNav.classList.add('hidden');
+      if (adminButton) adminButton.classList.add('hidden');
+      otherNav.classList.remove('hidden');
+      updateNav(otherNav);
+      tgApp?.HapticFeedback?.selectionChanged?.();
+      return;
+    }
+    supportExpanded = true;
+    supportNav.classList.remove('hidden');
+    if (adminButton && isAdminUser) adminButton.classList.remove('hidden');
+    otherNav.classList.remove('hidden');
+    updateNav(otherNav);
+    tgApp?.HapticFeedback?.selectionChanged?.();
+  };
+
+  const oldCloseChat = window.closeChat;
+  window.closeChat = function() {
+    if (chatRefreshTimer) clearInterval(chatRefreshTimer);
+    chatRefreshTimer = null;
+    activeConversationId = null;
+    document.getElementById('chatScreen').classList.add('hidden');
+    document.body.classList.remove('chat-open');
+    tgApp?.BackButton?.hide();
+    loadLiveChats();
+  };
+
+  const oldBack = window.handleTelegramBack;
+  window.handleTelegramBack = function() {
+    if (document.body.classList.contains('chat-open')) {
+      window.closeChat();
+      return;
+    }
+    if (activeSubScreen) { closeSubScreen(); return; }
+    if (currentPage === 'support') { switchTab('offers'); return; }
+    if (supportExpanded) { collapseSupportOption(); updateNav(otherNav); }
+  };
+
+  (async () => {
+    await refreshProfile();
+    await Promise.all([loadMarketplace(),loadOwnLots()]);
+    if (currentPage === 'orders') loadLiveChats();
+  })();
+})();
+</script>
+
+</body>
 </html>
 ;
   };
