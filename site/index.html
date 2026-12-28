@@ -952,6 +952,37 @@ body.subscreen-open .bottom-nav {
 
   .nav-button { font-size: 9px; }
 }
+
+/* COMPACT ADMIN MODERATION */
+.moderation-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:14px}
+.moderation-stat{background:#151515;border:1px solid #292929;border-radius:13px;padding:10px 7px;text-align:center;min-width:0}
+.moderation-stat strong{display:block;font-size:18px;line-height:1.2;margin-bottom:4px}
+.moderation-stat span{display:block;color:#858585;font-size:10px;white-space:nowrap}
+.moderation-tabs{display:flex;gap:7px;padding:4px;background:#111;border:1px solid #292929;border-radius:13px;margin-bottom:12px}
+.moderation-tab{flex:1;min-height:37px;border:0;border-radius:10px;background:transparent;color:#888;font-size:12px;font-weight:700}
+.moderation-tab.active{background:#303030;color:#fff}
+.moderation-carousel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;padding:2px 1px 12px;scrollbar-width:none}
+.moderation-carousel::-webkit-scrollbar{display:none}
+.moderation-lot-card{flex:0 0 min(82%,300px);scroll-snap-align:start;background:#171717;border:1px solid #303030;border-radius:15px;padding:13px;text-align:left;min-height:132px}
+.moderation-lot-card.selected{border-color:#888;background:#1d1d1d}
+.moderation-lot-card .offer-card-title{font-size:14px;line-height:1.35;margin:9px 0 6px}
+.moderation-lot-meta{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#888;font-size:10px}
+.moderation-status{font-size:9px;font-weight:800;padding:5px 7px;border-radius:7px;background:#292929;color:#ccc}
+.moderation-status.pending{background:#3a2d17;color:#f2c66d}
+.moderation-status.approved{background:#173627;color:#83d6a3}
+.moderation-status.rejected,.moderation-status.deleted{background:#3b2020;color:#f08b8b}
+.moderation-hint{color:#777;font-size:11px;text-align:center;margin:0 0 9px}
+.moderation-detail{background:#151515;border:1px solid #303030;border-radius:16px;padding:14px;margin-top:4px}
+.moderation-detail h3{font-size:16px;line-height:1.35;margin:8px 0}
+.moderation-detail p{font-size:12px;line-height:1.6;color:#aaa;white-space:pre-wrap;overflow-wrap:anywhere}
+.moderation-detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.moderation-action{min-height:42px;border:1px solid #393939;border-radius:11px;background:#242424;font-size:12px;font-weight:750}
+.moderation-action.approve{background:#173626;border-color:#28583b;color:#a2e5b9}
+.moderation-action.reject{background:#392b17;border-color:#594321;color:#f1ca7a}
+.moderation-action.delete{background:#3b2020;border-color:#603333;color:#ffaaaa}
+.moderation-action:disabled{opacity:.45}
+@media(max-width:360px){.moderation-stat{padding:9px 4px}.moderation-stat strong{font-size:16px}.moderation-stat span{font-size:9px}.moderation-lot-card{flex-basis:88%}}
+
 </style>
 </head>
 
@@ -1201,11 +1232,17 @@ body.subscreen-open .bottom-nav {
 <section class="sub-screen hidden" id="moderationScreen">
   <div class="sub-header">
     <button class="back-button" onclick="closeSubScreen()">‹</button>
-    <div class="screen-heading">Модерація FunPrice</div>
+    <div class="screen-heading">Модерація</div>
   </div>
   <div class="sub-body">
-    <div id="moderationStats" class="rating-panel">Завантаження статистики…</div>
-    <div id="moderationLots" class="my-offers"></div>
+    <div id="moderationStats" class="moderation-stats-grid">Завантаження…</div>
+    <div class="moderation-tabs">
+      <button type="button" class="moderation-tab active" id="moderationPendingTab" onclick="setModerationView('pending')">Очікують</button>
+      <button type="button" class="moderation-tab" id="moderationAllTab" onclick="setModerationView('all')">Усі лоти</button>
+    </div>
+    <p class="moderation-hint">Гортай лоти вбік · натисни на картку для деталей</p>
+    <div id="moderationLots" class="moderation-carousel"></div>
+    <div id="moderationDetail"></div>
   </div>
 </section>
 
@@ -2687,40 +2724,130 @@ updateNav(offersNav);
     }
   }
 
+  let moderationLotsCache = [];
+  let moderationView = 'pending';
+  let selectedModerationLotId = null;
+
+  function setModerationView(view) {
+    moderationView = view === 'all' ? 'all' : 'pending';
+    document.getElementById('moderationPendingTab').classList.toggle('active', moderationView === 'pending');
+    document.getElementById('moderationAllTab').classList.toggle('active', moderationView === 'all');
+    renderModerationLots();
+  }
+
+  function renderModerationLots() {
+    const container = document.getElementById('moderationLots');
+    const detail = document.getElementById('moderationDetail');
+    if (!container || !detail) return;
+    const lots = moderationView === 'pending' ? moderationLotsCache.filter(lot => lot.status === 'pending') : moderationLotsCache;
+    container.replaceChildren();
+    detail.replaceChildren();
+    if (!lots.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-state';
+      empty.textContent = moderationView === 'pending' ? 'Немає лотів, які очікують перевірки.' : 'Лотів поки немає.';
+      container.appendChild(empty);
+      return;
+    }
+    for (const lot of lots) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'moderation-lot-card' + (lot.id === selectedModerationLotId ? ' selected' : '');
+      const meta = document.createElement('div');
+      meta.className = 'moderation-lot-meta';
+      const game = document.createElement('span');
+      game.textContent = lot.gameName || 'Без категорії';
+      const status = document.createElement('span');
+      status.className = 'moderation-status ' + lot.status;
+      status.textContent = ({pending:'ОЧІКУЄ',approved:'АКТИВНИЙ',rejected:'ВІДХИЛЕНО',deleted:'ВИДАЛЕНО'})[lot.status] || lot.status;
+      meta.append(game,status);
+      const title = document.createElement('div');
+      title.className = 'offer-card-title';
+      title.textContent = lot.title;
+      const bottom = document.createElement('div');
+      bottom.className = 'moderation-lot-meta';
+      const seller = document.createElement('span');
+      seller.textContent = lot.seller || 'Продавець';
+      const price = document.createElement('strong');
+      price.style.color = '#ddd';
+      price.textContent = money(lot.priceMinor,lot.currency);
+      bottom.append(seller,price);
+      card.append(meta,title,bottom);
+      card.addEventListener('click', () => {
+        selectedModerationLotId = lot.id;
+        renderModerationLots();
+      });
+      container.appendChild(card);
+    }
+    const selected = lots.find(lot => lot.id === selectedModerationLotId) || lots[0];
+    selectedModerationLotId = selected.id;
+    const selectedCard = [...container.children].find((_,index) => lots[index]?.id === selected.id);
+    if (selectedCard) selectedCard.classList.add('selected');
+    const panel = document.createElement('section');
+    panel.className = 'moderation-detail';
+    const meta = document.createElement('div');
+    meta.className = 'moderation-lot-meta';
+    meta.textContent = (selected.gameName || 'Лот') + ' · ' + (selected.seller || 'Продавець');
+    const title = document.createElement('h3');
+    title.textContent = selected.title + ' · ' + money(selected.priceMinor,selected.currency);
+    const desc = document.createElement('p');
+    desc.textContent = selected.description || 'Опис відсутній.';
+    panel.append(meta,title,desc);
+    if (selected.moderationNote) {
+      const note = document.createElement('p');
+      note.style.marginTop = '9px';
+      note.style.color = '#e7bd78';
+      note.textContent = 'Примітка: ' + selected.moderationNote;
+      panel.appendChild(note);
+    }
+    const actions = document.createElement('div');
+    actions.className = 'moderation-detail-actions';
+    if (selected.status === 'pending') {
+      const approve = document.createElement('button');
+      approve.type = 'button';
+      approve.className = 'moderation-action approve';
+      approve.textContent = '✓ Схвалити';
+      approve.onclick = () => moderate(selected.id,'approve');
+      const reject = document.createElement('button');
+      reject.type = 'button';
+      reject.className = 'moderation-action reject';
+      reject.textContent = '✕ Відхилити';
+      reject.onclick = () => moderate(selected.id,'reject');
+      actions.append(approve,reject);
+    }
+    if (selected.status !== 'deleted') {
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'moderation-action delete';
+      del.textContent = '⌫ Видалити лот';
+      del.style.gridColumn = '1 / -1';
+      del.onclick = () => {
+        if (confirm('Точно видалити цей лот?')) moderate(selected.id,'delete');
+      };
+      actions.appendChild(del);
+    }
+    if (actions.children.length) panel.appendChild(actions);
+    detail.appendChild(panel);
+  }
+
   async function openModeration() {
     try {
       const result = await call('moderateLots',{action:'list'});
+      moderationLotsCache = Array.isArray(result.lots) ? result.lots : [];
       const stats = document.getElementById('moderationStats');
-      stats.textContent = 'Усього: '+result.stats.total+' · Очікують: '+result.stats.pending+' · Схвалено: '+result.stats.approved+' · Відхилено: '+result.stats.rejected+' · Видалено: '+result.stats.deleted;
-      const container = document.getElementById('moderationLots');
-      container.replaceChildren();
-      for (const lot of result.lots.filter(x=>x.status==='pending')) {
-        const card = document.createElement('div');
-        card.className = 'my-offer-card';
-        const title = document.createElement('div');
-        title.className = 'offer-card-title';
-        title.textContent = lot.title+' — '+money(lot.priceMinor,lot.currency);
-        const desc = document.createElement('p');
-        desc.className = 'offer-card-description';
-        desc.textContent = lot.gameName+' · '+lot.seller+'\n'+lot.description;
-        const approve = document.createElement('button');
-        approve.className = 'primary-button';
-        approve.textContent = 'Схвалити';
-        approve.onclick = () => moderate(lot.id,'approve');
-        const reject = document.createElement('button');
-        reject.className = 'primary-button';
-        reject.style.marginTop = '8px';
-        reject.textContent = 'Відхилити';
-        reject.onclick = () => moderate(lot.id,'reject');
-        const del = document.createElement('button');
-        del.className = 'primary-button';
-        del.style.marginTop = '8px';
-        del.textContent = 'Видалити';
-        del.onclick = () => moderate(lot.id,'delete');
-        card.append(title,desc,approve,reject,del);
-        container.appendChild(card);
+      stats.replaceChildren();
+      for (const [label,value] of [['Усього',result.stats.total],['Очікують',result.stats.pending],['Активні',result.stats.approved],['Відхилені',result.stats.rejected]]) {
+        const item = document.createElement('div');
+        item.className = 'moderation-stat';
+        const number = document.createElement('strong');
+        number.textContent = String(value ?? 0);
+        const caption = document.createElement('span');
+        caption.textContent = label;
+        item.append(number,caption);
+        stats.appendChild(item);
       }
-      if (!container.children.length) container.textContent = 'Немає лотів на модерації.';
+      if (!moderationLotsCache.some(lot => lot.id === selectedModerationLotId)) selectedModerationLotId = null;
+      setModerationView(moderationView);
       openSubScreen('moderationScreen');
     } catch (error) {
       alert(error.message);
@@ -2730,6 +2857,7 @@ updateNav(offersNav);
   async function moderate(lotId,action) {
     try {
       await call('moderateLots',{action,lotId});
+      selectedModerationLotId = lotId;
       await openModeration();
       await loadMarketplace();
       await loadOwnLots();
