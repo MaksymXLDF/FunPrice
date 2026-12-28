@@ -983,6 +983,31 @@ body.subscreen-open .bottom-nav {
 .moderation-action:disabled{opacity:.45}
 @media(max-width:360px){.moderation-stat{padding:9px 4px}.moderation-stat strong{font-size:16px}.moderation-stat span{font-size:9px}.moderation-lot-card{flex-basis:88%}}
 
+
+/* COMPACT MARKETPLACE LOTS */
+#marketplaceLots{gap:7px}
+.market-lot-card{display:block;width:100%;min-width:0;text-align:left;background:#151515;border:1px solid #292929;border-radius:12px;padding:10px 12px;transition:background .15s,border-color .15s,transform .15s}
+.market-lot-card:active{background:#202020;transform:scale(.99)}
+.market-lot-top,.market-lot-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.market-lot-category{font-size:10px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.market-lot-seller{font-size:10px;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
+.market-lot-title{font-size:13px;font-weight:700;line-height:1.3;margin:6px 0 8px;overflow-wrap:anywhere}
+.market-lot-price{font-size:12px;color:#e4e4e4;font-weight:750}
+.market-lot-more{font-size:10px;color:#888;white-space:nowrap}
+#offers .list-heading{margin-top:16px!important;margin-bottom:7px}
+#offers .welcome{margin-bottom:18px}
+#offers .welcome h1{font-size:25px}
+#offers .description{font-size:12px;line-height:1.45}
+/* LOT DETAIL PAGE */
+#offerDetailScreen .sub-body{padding:18px 15px 30px}
+#offerDetailScreen .detail-category{display:inline-flex;padding:6px 9px;border-radius:8px;background:#202020;margin-bottom:10px;font-size:11px}
+#offerDetailScreen .detail-title{font-size:23px;line-height:1.25;margin-bottom:9px}
+#offerDetailScreen .detail-price{font-size:21px;color:#f0f0f0;font-weight:800;margin-bottom:17px}
+#offerDetailScreen .detail-card{padding:14px;border-radius:13px;margin-bottom:10px}
+#offerDetailScreen .detail-card h3{font-size:12px;margin-bottom:7px}
+#offerDetailScreen .detail-card p{font-size:12px;line-height:1.55}
+#contactSellerButton{margin-top:5px}
+
 </style>
 </head>
 
@@ -2488,32 +2513,30 @@ updateNav(offersNav);
     for (const lot of marketLots) {
       const card = document.createElement('button');
       card.type = 'button';
-      card.className = 'my-offer-card';
+      card.className = 'market-lot-card';
+      card.setAttribute('aria-label','Відкрити лот: ' + (lot.title || 'Пропозиція'));
       const top = document.createElement('div');
-      top.className = 'offer-card-top';
+      top.className = 'market-lot-top';
       const category = document.createElement('span');
-      category.className = 'offer-category';
-      category.textContent = lot.gameName;
+      category.className = 'market-lot-category';
+      category.textContent = lot.gameName || 'Інше';
       const seller = document.createElement('span');
-      seller.className = 'demo-label';
+      seller.className = 'market-lot-seller';
       seller.textContent = lot.seller?.username || lot.seller?.name || 'Продавець';
       top.append(category,seller);
       const title = document.createElement('div');
-      title.className = 'offer-card-title';
+      title.className = 'market-lot-title';
       title.textContent = lot.title;
-      const description = document.createElement('div');
-      description.className = 'offer-card-description';
-      description.textContent = lot.description;
       const bottom = document.createElement('div');
-      bottom.className = 'offer-card-bottom';
-      const price = document.createElement('span');
-      price.className = 'offer-price';
+      bottom.className = 'market-lot-bottom';
+      const price = document.createElement('strong');
+      price.className = 'market-lot-price';
       price.textContent = money(lot.priceMinor,lot.currency);
       const more = document.createElement('span');
-      more.className = 'offer-more';
-      more.textContent = 'Детальніше ›';
+      more.className = 'market-lot-more';
+      more.textContent = 'Відкрити лот  ›';
       bottom.append(price,more);
-      card.append(top,title,description,bottom);
+      card.append(top,title,bottom);
       card.addEventListener('click',() => openLiveLot(lot));
       fragment.appendChild(card);
     }
@@ -2545,23 +2568,27 @@ updateNav(offersNav);
   }
 
   function openLiveLot(lot) {
+    if (!lot) return;
     activeLotForChat = lot;
-    document.getElementById('detailCategory').textContent = lot.gameName;
-    document.getElementById('detailTitle').textContent = lot.title;
+    document.getElementById('detailCategory').textContent = lot.gameName || 'Пропозиція';
+    document.getElementById('detailTitle').textContent = lot.title || 'Без назви';
     document.getElementById('detailPrice').textContent = money(lot.priceMinor,lot.currency);
-    document.getElementById('detailDescription').textContent = lot.description;
-    document.getElementById('detailSeller').textContent =
-      [lot.seller?.name,lot.seller?.username].filter(Boolean).join(' · ');
+    document.getElementById('detailDescription').textContent = lot.description || 'Продавець не додав опис.';
+    const sellerParts = [lot.seller?.name,lot.seller?.username].filter(Boolean);
+    document.getElementById('detailSeller').textContent = sellerParts.join(' · ') || 'Продавець FunPrice';
     let contact = document.getElementById('contactSellerButton');
     if (!contact) {
       contact = document.createElement('button');
       contact.id = 'contactSellerButton';
       contact.className = 'primary-button';
+      contact.type = 'button';
       contact.textContent = 'Написати продавцю';
       document.querySelector('#offerDetailScreen .sub-body').appendChild(contact);
     }
     contact.onclick = () => startConversation(lot);
     openSubScreen('offerDetailScreen');
+    const body = document.querySelector('#offerDetailScreen .sub-body');
+    if (body) body.scrollTop = 0;
   }
 
   async function startConversation(lot) {
@@ -2913,6 +2940,7 @@ updateNav(offersNav);
   window.loadFunPriceOwnLots = loadOwnLots;
   window.renderProfile = () => { loadOwnLots(); };
   window.openModeration = openModeration;
+  window.setModerationView = setModerationView;
 
   window.toggleOther = function() {
     animateButton(otherNav);
