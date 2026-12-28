@@ -224,7 +224,7 @@ header {
   line-height: 1.6;
 }
 
-/* PROFILE TOP */
+/* PROFILE */
 
 .profile-action-row {
   display: grid;
@@ -274,9 +274,7 @@ header {
   font-weight: 750;
 }
 
-.profile-summary-info {
-  min-width: 0;
-}
+.profile-summary-info { min-width: 0; }
 
 .profile-card-label {
   color: #888;
@@ -309,9 +307,7 @@ header {
   transition: background .15s;
 }
 
-.create-lot-card:active {
-  background: #292929;
-}
+.create-lot-card:active { background: #292929; }
 
 .create-lot-plus {
   width: 34px;
@@ -335,8 +331,6 @@ header {
   font-size: 10px;
   margin-top: 4px;
 }
-
-/* PROFILE RATING */
 
 .rating-panel {
   display: flex;
@@ -385,7 +379,6 @@ header {
   padding: 11px 12px;
   font-size: 11px;
   font-weight: 650;
-  line-height: 1.4;
 }
 
 .profile-section-title {
@@ -467,16 +460,6 @@ header {
   font-size: 12px;
 }
 
-.empty-offers {
-  padding: 24px;
-  border: 1px dashed #333;
-  border-radius: 16px;
-  text-align: center;
-  color: #777;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
 /* BOTTOM NAV */
 
 .bottom-nav {
@@ -496,11 +479,12 @@ body.subscreen-open .bottom-nav {
 }
 
 .nav-inner {
+  --nav-count: 4;
   max-width: 490px;
   margin: auto;
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--nav-count), minmax(0, 1fr));
   background: #111;
   border: 1px solid #252525;
   border-radius: 19px;
@@ -512,10 +496,12 @@ body.subscreen-open .bottom-nav {
   top: 5px;
   bottom: 5px;
   left: 5px;
-  width: calc((100% - 10px) / 4);
+  width: calc((100% - 10px) / var(--nav-count));
   background: #292929;
   border-radius: 15px;
-  transition: transform .32s cubic-bezier(.34,1.56,.64,1);
+  transition:
+    transform .42s cubic-bezier(.34,1.56,.64,1),
+    width .3s ease;
   pointer-events: none;
 }
 
@@ -534,6 +520,7 @@ body.subscreen-open .bottom-nav {
   justify-content: center;
   font-size: 10px;
   font-weight: 600;
+  transition: color .2s;
 }
 
 .nav-button.active { color: white; }
@@ -548,49 +535,46 @@ body.subscreen-open .bottom-nav {
   stroke-linejoin: round;
 }
 
-/* OTHER MENU */
-
-.other-menu {
-  position: fixed;
-  z-index: 25;
-  bottom: calc(95px + env(safe-area-inset-bottom));
-  left: 12px;
-  width: 190px;
-  background: #171717;
-  border: 1px solid #353535;
-  border-radius: 17px;
-  padding: 7px;
-  box-shadow: 0 12px 35px rgba(0,0,0,.55);
+.nav-button .dots-icon circle {
+  fill: currentColor;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.other-menu button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  background: transparent;
-  border: none;
-  border-radius: 11px;
-  padding: 13px;
-  text-align: left;
-  font-size: 14px;
-  font-weight: 600;
+/* ICON ANIMATIONS */
+
+.nav-button.jump > svg {
+  animation: iconJump .52s cubic-bezier(.34,1.56,.64,1);
 }
 
-.other-menu button:active { background: #292929; }
-
-.menu-icon {
-  width: 32px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #292929;
-  border-radius: 10px;
-  font-size: 17px;
+@keyframes iconJump {
+  0% { transform: translateY(0) scale(1); }
+  35% { transform: translateY(-8px) scale(1.12); }
+  65% { transform: translateY(1px) scale(.94); }
+  85% { transform: translateY(-3px) scale(1.02); }
+  100% { transform: translateY(0) scale(1); }
 }
 
-/* FULL SCREENS */
+.nav-button.jump .dots-icon circle:nth-child(1) {
+  animation: dotJump .54s ease;
+}
+
+.nav-button.jump .dots-icon circle:nth-child(2) {
+  animation: dotJump .54s ease .09s;
+}
+
+.nav-button.jump .dots-icon circle:nth-child(3) {
+  animation: dotJump .54s ease .18s;
+}
+
+@keyframes dotJump {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+  70% { transform: translateY(1px); }
+}
+
+/* SUBSCREENS */
 
 .sub-screen,
 .chat-screen {
@@ -641,11 +625,9 @@ body.subscreen-open .bottom-nav {
   padding: 22px 18px 35px;
 }
 
-/* CREATE LOT FORM */
+/* CREATE LOT */
 
-.form-intro {
-  margin-bottom: 22px;
-}
+.form-intro { margin-bottom: 22px; }
 
 .form-intro h2 {
   font-size: 23px;
@@ -690,14 +672,10 @@ body.subscreen-open .bottom-nav {
 }
 
 .form-field input:focus,
-.form-field textarea:focus {
-  border-color: #777;
-}
+.form-field textarea:focus { border-color: #777; }
 
 .form-field input::placeholder,
-.form-field textarea::placeholder {
-  color: #666;
-}
+.form-field textarea::placeholder { color: #666; }
 
 .form-field textarea {
   min-height: 155px;
@@ -715,20 +693,16 @@ body.subscreen-open .bottom-nav {
   background: #292929;
   border: 1px solid #414141;
   border-radius: 14px;
-  color: #fff;
   font-size: 14px;
   font-weight: 700;
 }
 
-.primary-button:active { background: #3a3a3a; }
-
 .form-error {
   color: #ff7777;
   font-size: 12px;
-  line-height: 1.5;
 }
 
-/* OFFER DETAIL */
+/* DETAILS */
 
 .detail-category {
   color: #888;
@@ -819,7 +793,7 @@ body.subscreen-open .bottom-nav {
   line-height: 1.6;
 }
 
-/* SUPPORT */
+/* SUPPORT PAGE */
 
 .support-card {
   background: #171717;
@@ -975,6 +949,8 @@ body.subscreen-open .bottom-nav {
   .profile-card-name { font-size: 12px; }
   .create-lot-card { padding: 10px; }
   .create-lot-title { font-size: 12px; }
+
+  .nav-button { font-size: 9px; }
 }
 </style>
 </head>
@@ -988,9 +964,10 @@ body.subscreen-open .bottom-nav {
   <div class="beta">BETA</div>
 </header>
 
-<!-- ПРОПОЗИЦІЇ -->
+<!-- OFFERS -->
 
 <section class="view" id="offers">
+
   <div class="welcome">
     <h1>Привіт! 👋</h1>
     <p class="description">
@@ -1003,9 +980,10 @@ body.subscreen-open .bottom-nav {
     Тут будуть доступні пропозиції продавців FunPrice.
     Згодом додамо пошук, категорії та фільтри.
   </div>
+
 </section>
 
-<!-- ЗАМОВЛЕННЯ -->
+<!-- ORDERS -->
 
 <section class="view hidden" id="orders">
 
@@ -1015,15 +993,21 @@ body.subscreen-open .bottom-nav {
   </p>
 
   <div class="order-tabs">
-    <button class="order-tab active" id="purchasesTab"
-      type="button" onclick="setOrderType('purchases')">
+
+    <button class="order-tab active"
+      id="purchasesTab"
+      type="button"
+      onclick="setOrderType('purchases')">
       Покупки
     </button>
 
-    <button class="order-tab" id="salesTab"
-      type="button" onclick="setOrderType('sales')">
+    <button class="order-tab"
+      id="salesTab"
+      type="button"
+      onclick="setOrderType('sales')">
       Продажі
     </button>
+
   </div>
 
   <div class="list-heading">Останні діалоги</div>
@@ -1031,7 +1015,7 @@ body.subscreen-open .bottom-nav {
 
 </section>
 
-<!-- ПРОФІЛЬ -->
+<!-- PROFILE -->
 
 <section class="view hidden" id="profile">
 
@@ -1052,8 +1036,8 @@ body.subscreen-open .bottom-nav {
 
     </div>
 
-    <button class="create-lot-card"
-      type="button" onclick="openCreateLot()">
+    <button class="create-lot-card" type="button"
+      onclick="openCreateLot()">
 
       <div class="create-lot-plus">+</div>
 
@@ -1076,9 +1060,7 @@ body.subscreen-open .bottom-nav {
         <small>/ 5</small>
       </div>
 
-      <div class="rating-count" id="profileReviewCount">
-        0 відгуків
-      </div>
+      <div class="rating-count" id="profileReviewCount">0 відгуків</div>
     </div>
 
     <button class="reviews-button"
@@ -1095,24 +1077,39 @@ body.subscreen-open .bottom-nav {
 
 </section>
 
+<!-- SUPPORT: ЦЕ ОСНОВНИЙ РОЗДІЛ -->
+
+<section class="view hidden" id="support">
+
+  <h1 class="page-title">Підтримка</h1>
+
+  <p class="description" style="margin-bottom:24px">
+    Допомога з використанням FunPrice.
+  </p>
+
+  <div class="support-card">
+    <h2>Підтримка FunPrice</h2>
+    <p>
+      Тут буде можливість звернутися до служби підтримки
+      FunPrice з питаннями щодо покупок, продажів та роботи
+      маркетплейсу.
+    </p>
+
+    <p style="margin-top:12px">
+      Контакт підтримки поки не налаштований.
+    </p>
+  </div>
+
+</section>
+
 </div>
 
-<!-- МЕНЮ ІНШЕ -->
-
-<div class="other-menu hidden" id="otherMenu">
-  <button type="button" onclick="openSupport()">
-    <span class="menu-icon">♧</span>
-    Підтримка
-  </button>
-</div>
-
-<!-- СТВОРЕННЯ ЛОТА -->
+<!-- CREATE LOT -->
 
 <section class="sub-screen hidden" id="createLotScreen">
 
   <div class="sub-header">
-    <button class="back-button" type="button"
-      onclick="closeSubScreen()">‹</button>
+    <button class="back-button" onclick="closeSubScreen()">‹</button>
     <div class="screen-heading">Створити лот</div>
   </div>
 
@@ -1127,39 +1124,26 @@ body.subscreen-open .bottom-nav {
 
       <div class="form-field">
         <label for="lotGame">Назва гри / Програми</label>
-        <input
-          id="lotGame"
-          type="text"
-          maxlength="70"
-          placeholder="Наприклад: Minecraft"
-          required>
+        <input id="lotGame" type="text" maxlength="70"
+          placeholder="Наприклад: Minecraft" required>
       </div>
 
       <div class="form-field">
         <label for="lotTitle">Назва</label>
-        <input
-          id="lotTitle"
-          type="text"
-          maxlength="100"
-          placeholder="Наприклад: Minecraft Premium"
-          required>
+        <input id="lotTitle" type="text" maxlength="100"
+          placeholder="Наприклад: Minecraft Premium" required>
       </div>
 
       <div class="form-field">
         <label for="lotDescription">Опис</label>
-        <textarea
-          id="lotDescription"
-          maxlength="5000"
-          placeholder="Детально опиши свою пропозицію..."
-          required></textarea>
+        <textarea id="lotDescription" maxlength="5000"
+          placeholder="Детально опиши свою пропозицію..." required></textarea>
         <div class="field-help">Максимум 5000 символів.</div>
       </div>
 
       <div class="form-error hidden" id="lotFormError"></div>
 
-      <button class="primary-button" type="submit">
-        Створити лот
-      </button>
+      <button class="primary-button" type="submit">Створити лот</button>
 
       <div class="field-help">
         Поки що лот зберігається локально як чернетка.
@@ -1170,13 +1154,12 @@ body.subscreen-open .bottom-nav {
   </div>
 </section>
 
-<!-- ДЕТАЛІ ЛОТА -->
+<!-- OFFER DETAIL -->
 
 <section class="sub-screen hidden" id="offerDetailScreen">
 
   <div class="sub-header">
-    <button class="back-button" type="button"
-      onclick="closeSubScreen()">‹</button>
+    <button class="back-button" onclick="closeSubScreen()">‹</button>
     <div class="screen-heading">Пропозиція</div>
   </div>
 
@@ -1199,13 +1182,12 @@ body.subscreen-open .bottom-nav {
   </div>
 </section>
 
-<!-- ВІДГУКИ -->
+<!-- REVIEWS -->
 
 <section class="sub-screen hidden" id="reviewsScreen">
 
   <div class="sub-header">
-    <button class="back-button" type="button"
-      onclick="closeSubScreen()">‹</button>
+    <button class="back-button" onclick="closeSubScreen()">‹</button>
     <div class="screen-heading">Відгуки продавця</div>
   </div>
 
@@ -1224,40 +1206,12 @@ body.subscreen-open .bottom-nav {
   </div>
 </section>
 
-<!-- ПІДТРИМКА -->
-
-<section class="sub-screen hidden" id="supportScreen">
-
-  <div class="sub-header">
-    <button class="back-button" type="button"
-      onclick="closeSubScreen()">‹</button>
-    <div class="screen-heading">Підтримка</div>
-  </div>
-
-  <div class="sub-body">
-    <div class="support-card">
-      <h2>Підтримка FunPrice</h2>
-      <p>
-        Тут буде можливість звернутися до служби підтримки
-        FunPrice з питаннями щодо покупок, продажів та роботи
-        маркетплейсу.
-      </p>
-      <p style="margin-top:12px">
-        Контакт підтримки поки не налаштований.
-      </p>
-    </div>
-  </div>
-
-</section>
-
-<!-- ЧАТ -->
+<!-- CHAT -->
 
 <section class="chat-screen hidden" id="chatScreen">
 
   <div class="chat-header">
-
-    <button class="back-button" type="button"
-      onclick="closeChat()">‹</button>
+    <button class="back-button" onclick="closeChat()">‹</button>
 
     <div class="avatar" id="chatAvatar">A</div>
 
@@ -1265,7 +1219,6 @@ body.subscreen-open .bottom-nav {
       <div class="chat-header-name" id="chatName">Користувач</div>
       <div class="chat-header-type" id="chatType">Чат FunPrice</div>
     </div>
-
   </div>
 
   <div class="product-info">
@@ -1280,12 +1233,9 @@ body.subscreen-open .bottom-nav {
   <div class="messages" id="messages"></div>
 
   <form class="composer" id="messageForm">
-    <input class="message-input"
-      id="messageInput"
-      type="text"
-      placeholder="Повідомлення..."
-      maxlength="2000"
-      autocomplete="off">
+    <input class="message-input" id="messageInput"
+      type="text" placeholder="Повідомлення..."
+      maxlength="2000" autocomplete="off">
 
     <button class="send-button" id="sendButton" type="submit">
       ➤
@@ -1294,27 +1244,19 @@ body.subscreen-open .bottom-nav {
 
 </section>
 
-<!-- НИЖНЯ ПАНЕЛЬ -->
+<!-- NAVIGATION -->
 
 <nav class="bottom-nav">
-  <div class="nav-inner">
+
+  <div class="nav-inner" id="navInner">
 
     <div class="nav-indicator" id="indicator"></div>
 
-    <button class="nav-button" id="otherNavButton"
-      type="button" onclick="toggleOtherMenu(event)">
+    <!-- OFFERS -->
 
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none"/>
-        <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
-        <circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none"/>
-      </svg>
-
-      Інше
-    </button>
-
-    <button class="nav-button active" type="button"
-      onclick="switchTab('offers', 1)">
+    <button class="nav-button active" id="offersNav"
+      data-nav-index="0" type="button"
+      onclick="switchTab('offers')">
 
       <svg viewBox="0 0 24 24">
         <path d="M3 7h18l-2 14H5L3 7Z"/>
@@ -1324,8 +1266,11 @@ body.subscreen-open .bottom-nav {
       Пропозиції
     </button>
 
-    <button class="nav-button" type="button"
-      onclick="switchTab('orders', 2)">
+    <!-- ORDERS -->
+
+    <button class="nav-button" id="ordersNav"
+      data-nav-index="1" type="button"
+      onclick="switchTab('orders')">
 
       <svg viewBox="0 0 24 24">
         <path d="M7 3h10l4 4v14H3V3h4Z"/>
@@ -1335,8 +1280,11 @@ body.subscreen-open .bottom-nav {
       Замовлення
     </button>
 
-    <button class="nav-button" type="button"
-      onclick="switchTab('profile', 3)">
+    <!-- PROFILE -->
+
+    <button class="nav-button" id="profileNav"
+      data-nav-index="2" type="button"
+      onclick="switchTab('profile')">
 
       <svg viewBox="0 0 24 24">
         <circle cx="12" cy="8" r="4"/>
@@ -1346,7 +1294,39 @@ body.subscreen-open .bottom-nav {
       Профіль
     </button>
 
+    <!-- SUPPORT: HIDDEN INITIALLY -->
+
+    <button class="nav-button hidden" id="supportNav"
+      data-nav-index="3" type="button"
+      onclick="openSupportFromNav()">
+
+      <svg viewBox="0 0 24 24">
+        <path d="M4 13v-2a8 8 0 0 1 16 0v2"/>
+        <rect x="3" y="12" width="4" height="7" rx="2"/>
+        <rect x="17" y="12" width="4" height="7" rx="2"/>
+        <path d="M17 19a5 5 0 0 1-5 3h-1"/>
+      </svg>
+
+      Підтримка
+    </button>
+
+    <!-- OTHER: ALWAYS LAST -->
+
+    <button class="nav-button" id="otherNav"
+      data-nav-index="3" type="button"
+      onclick="toggleOther()">
+
+      <svg class="dots-icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="5" r="1.7"/>
+        <circle cx="12" cy="12" r="1.7"/>
+        <circle cx="12" cy="19" r="1.7"/>
+      </svg>
+
+      Інше
+    </button>
+
   </div>
+
 </nav>
 
 <script>
@@ -1384,7 +1364,6 @@ function showAvatar(url) {
   };
 
   image.onerror = () => setAvatarFallback(profileDisplayName);
-
   image.src = url;
 }
 
@@ -1401,12 +1380,10 @@ function loadTelegramAvatar(user) {
   serverless.call('getAvatar', {}, (error, result) => {
     if (!error && result?.avatar) {
       showAvatar(result.avatar);
-      return;
+    } else if (user.photo_url) {
+      showAvatar(user.photo_url);
+      console.warn('FunPrice avatar:', error || result);
     }
-
-    if (user.photo_url) showAvatar(user.photo_url);
-
-    console.warn('FunPrice avatar error:', error || result);
   });
 }
 
@@ -1445,7 +1422,26 @@ function initializeTelegram() {
 initializeTelegram();
 
 /* =====================================
-   ПРОПОЗИЦІЇ ТА ЛОТИ
+   ANIMATIONS
+===================================== */
+
+function animateButton(button) {
+  if (!button) return;
+
+  button.classList.remove('jump');
+
+  // Перезапуск анімації при кожному натисканні.
+  void button.offsetWidth;
+
+  button.classList.add('jump');
+
+  window.setTimeout(() => {
+    button.classList.remove('jump');
+  }, 650);
+}
+
+/* =====================================
+   OFFERS
 ===================================== */
 
 const defaultOffers = [
@@ -1457,7 +1453,7 @@ const defaultOffers = [
     price: 'Демо',
     description:
       'Демонстраційна пропозиція Minecraft Premium.\n\n' +
-      'Тут буде повний опис товару та умови покупки.',
+      'Тут буде опис товару та умови покупки.',
     demo: true
   },
   {
@@ -1468,7 +1464,7 @@ const defaultOffers = [
     price: 'Демо',
     description:
       'Демонстраційна пропозиція Discord Nitro.\n\n' +
-      'Тут буде детальний опис послуги та її умови.',
+      'Тут буде детальний опис послуги.',
     demo: true
   }
 ];
@@ -1500,26 +1496,23 @@ let myOffers = loadMyOffers();
 
 function saveMyOffers() {
   try {
-    const createdLots = myOffers.filter(offer => !offer.demo);
-
     localStorage.setItem(
       LOTS_STORAGE_KEY,
-      JSON.stringify(createdLots)
+      JSON.stringify(myOffers.filter(offer => !offer.demo))
     );
-
   } catch (error) {
-    console.error('Не вдалося зберегти лоти:', error);
+    console.error('Lot saving error:', error);
   }
 }
 
 /* =====================================
-   СТВОРЕННЯ ЛОТА
+   CREATE LOT
 ===================================== */
 
 function openCreateLot() {
+  animateButton(document.querySelector('.create-lot-card'));
 
   document.getElementById('createLotForm').reset();
-
   document.getElementById('lotFormError').classList.add('hidden');
 
   openSubScreen('createLotScreen');
@@ -1550,7 +1543,7 @@ document.getElementById('createLotForm')
     }
 
     const lot = {
-      id: 'lot_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+      id: 'lot_' + Date.now(),
       gameName,
       title,
       category: gameName,
@@ -1564,7 +1557,6 @@ document.getElementById('createLotForm')
     saveMyOffers();
 
     closeSubScreen();
-
     renderProfile();
 
     const notice = document.getElementById('profileNotice');
@@ -1582,7 +1574,7 @@ document.getElementById('createLotForm')
   });
 
 /* =====================================
-   ПРОФІЛЬ
+   PROFILE / RATING
 ===================================== */
 
 const myReviews = [];
@@ -1591,8 +1583,7 @@ function getRating() {
   if (!myReviews.length) return null;
 
   return myReviews.reduce(
-    (sum, review) => sum + Number(review.rating || 0),
-    0
+    (sum, review) => sum + Number(review.rating || 0), 0
   ) / myReviews.length;
 }
 
@@ -1605,14 +1596,12 @@ function getStars(rating) {
 }
 
 function renderProfile() {
-
   const rating = getRating();
 
   document.getElementById('profileRating').textContent =
     rating === null ? '?' : rating.toFixed(1);
 
-  document.getElementById('profileStars').textContent =
-    getStars(rating);
+  document.getElementById('profileStars').textContent = getStars(rating);
 
   document.getElementById('profileReviewCount').textContent =
     myReviews.length + ' відгуків';
@@ -1621,7 +1610,6 @@ function renderProfile() {
 }
 
 function renderMyOffers() {
-
   const container = document.getElementById('myOffers');
   const fragment = document.createDocumentFragment();
 
@@ -1636,7 +1624,6 @@ function renderMyOffers() {
   }
 
   myOffers.forEach(offer => {
-
     const card = document.createElement('button');
 
     card.type = 'button';
@@ -1661,6 +1648,7 @@ function renderMyOffers() {
 
     const description = document.createElement('div');
     description.className = 'offer-card-description';
+
     description.textContent =
       offer.description.slice(0, 100) +
       (offer.description.length > 100 ? '...' : '');
@@ -1679,7 +1667,10 @@ function renderMyOffers() {
     bottom.append(price, more);
     card.append(top, title, description, bottom);
 
-    card.addEventListener('click', () => openOffer(offer.id));
+    card.addEventListener('click', () => {
+      animateButton(card);
+      openOffer(offer.id);
+    });
 
     fragment.appendChild(card);
   });
@@ -1688,13 +1679,11 @@ function renderMyOffers() {
 }
 
 /* =====================================
-   ДЕТАЛІ ЛОТА
+   OFFER DETAIL
 ===================================== */
 
 function openOffer(id) {
-
   const offer = myOffers.find(item => item.id === id);
-
   if (!offer) return;
 
   document.getElementById('detailCategory').textContent =
@@ -1716,10 +1705,11 @@ function openOffer(id) {
 }
 
 /* =====================================
-   ВІДГУКИ
+   REVIEWS
 ===================================== */
 
 function openReviews() {
+  animateButton(document.querySelector('.reviews-button'));
 
   const rating = getRating();
 
@@ -1735,7 +1725,6 @@ function openReviews() {
       : 'Поки що немає відгуків';
 
   const list = document.getElementById('reviewsList');
-
   list.replaceChildren();
 
   if (!myReviews.length) {
@@ -1747,9 +1736,7 @@ function openReviews() {
     list.appendChild(empty);
 
   } else {
-
     myReviews.forEach(review => {
-
       const item = document.createElement('div');
       item.className = 'review-item';
 
@@ -1766,7 +1753,6 @@ function openReviews() {
       text.textContent = review.text || '';
 
       item.append(name, stars, text);
-
       list.appendChild(item);
     });
   }
@@ -1775,65 +1761,118 @@ function openReviews() {
 }
 
 /* =====================================
-   ПІДТРИМКА
+   SUPPORT / OTHER NAVIGATION
+
+   NORMAL:
+   Offers | Orders | Profile | Other
+
+   EXPANDED:
+   Offers | Orders | Profile | Support | Other
+
+   SUPPORT SELECTED:
+   Offers | Orders | Profile | Support
 ===================================== */
 
-function openSupport() {
-  closeOtherMenu();
-  openSubScreen('supportScreen');
+let supportExpanded = false;
+let supportSelected = false;
+
+const navInner = document.getElementById('navInner');
+const indicator = document.getElementById('indicator');
+
+const offersNav = document.getElementById('offersNav');
+const ordersNav = document.getElementById('ordersNav');
+const profileNav = document.getElementById('profileNav');
+const supportNav = document.getElementById('supportNav');
+const otherNav = document.getElementById('otherNav');
+
+function updateNav(activeButton) {
+
+  const visibleButtons = Array.from(
+    navInner.querySelectorAll('.nav-button:not(.hidden)')
+  );
+
+  const count = visibleButtons.length;
+  const index = Math.max(0, visibleButtons.indexOf(activeButton));
+
+  navInner.style.setProperty('--nav-count', count);
+
+  visibleButtons.forEach(button => {
+    button.classList.toggle('active', button === activeButton);
+  });
+
+  indicator.style.transform = `translateX(${index * 100}%)`;
 }
 
-/* =====================================
-   ІНШЕ MENU
-===================================== */
+function collapseSupportOption() {
+  supportExpanded = false;
+  supportNav.classList.add('hidden');
+  otherNav.classList.remove('hidden');
+}
 
-function toggleOtherMenu(event) {
+function restoreOtherButton() {
+  supportSelected = false;
+  collapseSupportOption();
+}
 
-  event.stopPropagation();
+function toggleOther() {
 
-  const menu = document.getElementById('otherMenu');
+  animateButton(otherNav);
 
-  const willOpen = menu.classList.contains('hidden');
+  // Коли Інше вже розгорнуте, повторне натискання
+  // закриває тільки додаткову кнопку підтримки.
+  if (supportExpanded) {
+    collapseSupportOption();
+    updateNav(otherNav);
+    tg?.HapticFeedback?.selectionChanged?.();
+    return;
+  }
 
-  menu.classList.toggle('hidden', !willOpen);
+  // Показуємо Support поруч із Other.
+  // Саме Other залишається видимим справа.
+  supportExpanded = true;
 
-  setNavActive(willOpen ? 0 : pageIndexes[currentPage]);
+  supportNav.classList.remove('hidden');
+  otherNav.classList.remove('hidden');
+
+  updateNav(otherNav);
 
   tg?.HapticFeedback?.selectionChanged?.();
 }
 
-function closeOtherMenu() {
-  document.getElementById('otherMenu').classList.add('hidden');
+function openSupportFromNav() {
+
+  animateButton(supportNav);
+
+  if (activeChat) closeChat();
+  if (activeSubScreen) closeSubScreen();
+
+  pages[currentPage].classList.add('hidden');
+  pages.support.classList.remove('hidden');
+
+  currentPage = 'support';
+
+  // Тепер Support стає останньою кнопкою.
+  supportExpanded = false;
+  supportSelected = true;
+
+  otherNav.classList.add('hidden');
+  supportNav.classList.remove('hidden');
+
+  updateNav(supportNav);
+
+  tg?.HapticFeedback?.selectionChanged?.();
 }
 
-document.addEventListener('click', event => {
-
-  const menu = document.getElementById('otherMenu');
-
-  if (
-    !menu.classList.contains('hidden') &&
-    !menu.contains(event.target) &&
-    !event.target.closest('#otherNavButton')
-  ) {
-    closeOtherMenu();
-    setNavActive(pageIndexes[currentPage]);
-  }
-
-});
-
 /* =====================================
-   SUB SCREENS
+   SUBSCREENS
 ===================================== */
 
 let activeSubScreen = null;
 
 function openSubScreen(id) {
 
-  closeOtherMenu();
-
   if (activeSubScreen) {
-    document.getElementById(activeSubScreen)
-      .classList.add('hidden');
+    document.getElementById(activeSubScreen).classList.add('hidden');
   }
 
   activeSubScreen = id;
@@ -1857,11 +1896,16 @@ function closeSubScreen() {
 
   tg?.BackButton?.hide();
 
-  setNavActive(pageIndexes[currentPage]);
+  updateNav(
+    supportSelected ? supportNav :
+    currentPage === 'offers' ? offersNav :
+    currentPage === 'orders' ? ordersNav :
+    profileNav
+  );
 }
 
 /* =====================================
-   ДЕМО ЧАТИ
+   DEMO CHATS
 ===================================== */
 
 const defaultChats = {
@@ -1914,16 +1958,15 @@ const defaultChats = {
 };
 
 /* =====================================
-   LOCAL STORAGE ЧАТІВ
+   LOCAL STORAGE CHATS
 ===================================== */
 
-const CHAT_STORAGE_KEY = 'funprice_chats_v6';
-const COOLDOWN_STORAGE_KEY = 'funprice_last_message_v6';
+const CHAT_STORAGE_KEY = 'funprice_chats_v8';
+const COOLDOWN_STORAGE_KEY = 'funprice_last_message_v8';
 
 function loadChats() {
 
   try {
-
     const raw = localStorage.getItem(CHAT_STORAGE_KEY);
 
     if (!raw) return cloneData(defaultChats);
@@ -1960,7 +2003,7 @@ function saveChats() {
 }
 
 /* =====================================
-   АНТИСПАМ 5 СЕКУНД
+   MESSAGE COOLDOWN
 ===================================== */
 
 const MESSAGE_COOLDOWN = 5000;
@@ -1985,7 +2028,6 @@ function refreshSendButton() {
     MESSAGE_COOLDOWN - (Date.now() - lastMessageSentAt);
 
   if (remaining <= 0) {
-
     button.disabled = false;
     button.textContent = '➤';
 
@@ -2014,55 +2056,45 @@ function stopCooldownTimer() {
 }
 
 /* =====================================
-   НАВІГАЦІЯ
+   MAIN NAVIGATION
 ===================================== */
 
 const pages = {
   offers: document.getElementById('offers'),
   orders: document.getElementById('orders'),
-  profile: document.getElementById('profile')
-};
-
-const pageIndexes = {
-  offers: 1,
-  orders: 2,
-  profile: 3
+  profile: document.getElementById('profile'),
+  support: document.getElementById('support')
 };
 
 let currentPage = 'offers';
 
-function setNavActive(index) {
-
-  document.querySelectorAll('.nav-button').forEach((button, i) => {
-    button.classList.toggle('active', i === index);
-  });
-
-  document.getElementById('indicator').style.transform =
-    `translateX(${index * 100}%)`;
-}
-
-function switchTab(page, index) {
+function switchTab(page) {
 
   if (!pages[page]) return;
 
-  if (currentPage === page) {
-    closeOtherMenu();
-    setNavActive(index);
-    return;
-  }
+  const navButton = {
+    offers: offersNav,
+    orders: ordersNav,
+    profile: profileNav
+  }[page];
+
+  if (!navButton) return;
+
+  animateButton(navButton);
 
   if (activeChat) closeChat();
-
   if (activeSubScreen) closeSubScreen();
-
-  closeOtherMenu();
 
   pages[currentPage].classList.add('hidden');
   pages[page].classList.remove('hidden');
 
   currentPage = page;
 
-  setNavActive(index);
+  // Після вибору основного розділу
+  // повертається звичайна кнопка Інше.
+  restoreOtherButton();
+
+  updateNav(navButton);
 
   if (page === 'orders') renderChats();
   if (page === 'profile') renderProfile();
@@ -2071,7 +2103,7 @@ function switchTab(page, index) {
 }
 
 /* =====================================
-   ПОКУПКИ / ПРОДАЖІ
+   PURCHASES / SALES
 ===================================== */
 
 let activeOrderType = 'purchases';
@@ -2084,23 +2116,24 @@ function setOrderType(type) {
 
   activeOrderType = type;
 
-  document.getElementById('purchasesTab')
-    .classList.toggle('active', type === 'purchases');
+  const purchasesButton = document.getElementById('purchasesTab');
+  const salesButton = document.getElementById('salesTab');
 
-  document.getElementById('salesTab')
-    .classList.toggle('active', type === 'sales');
+  purchasesButton.classList.toggle('active', type === 'purchases');
+  salesButton.classList.toggle('active', type === 'sales');
+
+  animateButton(type === 'purchases' ? purchasesButton : salesButton);
 
   renderChats();
 }
 
 /* =====================================
-   СПИСОК ЧАТІВ
+   CHAT LIST
 ===================================== */
 
 function renderChats() {
 
   const list = document.getElementById('chatList');
-
   const source = chatData[activeOrderType] || [];
 
   const recentChats = [...source]
@@ -2117,6 +2150,7 @@ function renderChats() {
       'Поки що тут немає чатів. Вони з’являться після початку спілкування.';
 
     fragment.appendChild(empty);
+
     list.replaceChildren(fragment);
     return;
   }
@@ -2154,11 +2188,12 @@ function renderChats() {
     const time = document.createElement('span');
     time.className = 'chat-time';
     time.textContent = chat.time;
+
     side.appendChild(time);
 
     if (chat.unread > 0) {
-
       const unread = document.createElement('span');
+
       unread.className = 'unread';
       unread.textContent = chat.unread;
 
@@ -2166,7 +2201,6 @@ function renderChats() {
     }
 
     row.append(avatar, content, side);
-
     row.addEventListener('click', () => openChat(chat));
 
     fragment.appendChild(row);
@@ -2176,7 +2210,7 @@ function renderChats() {
 }
 
 /* =====================================
-   ВІДКРИТТЯ ЧАТУ
+   OPEN CHAT
 ===================================== */
 
 function openChat(chat) {
@@ -2196,8 +2230,7 @@ function openChat(chat) {
       ? 'Що ти хотів купити'
       : 'Що хочуть купити у тебе';
 
-  document.getElementById('productTitle').textContent =
-    chat.product;
+  document.getElementById('productTitle').textContent = chat.product;
 
   chat.unread = 0;
 
@@ -2206,14 +2239,16 @@ function openChat(chat) {
   renderChats();
 
   document.getElementById('chatScreen').classList.remove('hidden');
+
   document.body.classList.add('chat-open');
 
   refreshSendButton();
-
   tg?.BackButton?.show();
 }
 
-/* ПОВІДОМЛЕННЯ */
+/* =====================================
+   MESSAGES
+===================================== */
 
 function renderMessages() {
 
@@ -2243,6 +2278,7 @@ function renderMessages() {
 
     bubble.append(text, time);
     row.appendChild(bubble);
+
     fragment.appendChild(row);
   });
 
@@ -2255,9 +2291,11 @@ function closeChat() {
   if (!activeChat) return;
 
   activeChat = null;
+
   stopCooldownTimer();
 
   document.getElementById('chatScreen').classList.add('hidden');
+
   document.body.classList.remove('chat-open');
 
   tg?.BackButton?.hide();
@@ -2265,10 +2303,11 @@ function closeChat() {
   renderChats();
 }
 
-/* ВІДПРАВКА ПОВІДОМЛЕНЬ */
+/* =====================================
+   SEND MESSAGE
+===================================== */
 
 function formatNow() {
-
   return new Date().toLocaleTimeString('uk-UA', {
     hour: '2-digit',
     minute: '2-digit'
@@ -2317,6 +2356,7 @@ document.getElementById('messageForm')
     } catch {}
 
     saveChats();
+
     input.value = '';
 
     renderMessages();
@@ -2324,9 +2364,12 @@ document.getElementById('messageForm')
     refreshSendButton();
 
     tg?.HapticFeedback?.impactOccurred?.('light');
+
   });
 
-/* TELEGRAM BACK */
+/* =====================================
+   TELEGRAM BACK BUTTON
+===================================== */
 
 function handleTelegramBack() {
 
@@ -2340,13 +2383,20 @@ function handleTelegramBack() {
     return;
   }
 
-  const menu = document.getElementById('otherMenu');
+  if (currentPage === 'support') {
+    switchTab('offers');
+    return;
+  }
 
-  if (!menu.classList.contains('hidden')) {
-    closeOtherMenu();
-    setNavActive(pageIndexes[currentPage]);
+  if (supportExpanded) {
+    collapseSupportOption();
+    updateNav(otherNav);
   }
 }
+
+/* INITIAL STATE */
+
+updateNav(offersNav);
 
 </script>
 </body>
