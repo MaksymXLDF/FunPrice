@@ -702,6 +702,37 @@ body.subscreen-open .bottom-nav {
   font-size: 12px;
 }
 
+/* FunPay-inspired lot detail and in-app seller profile */
+#offerDetailScreen .sub-body{padding:14px 14px 28px}
+.lot-detail-panel{background:#151515;border:1px solid #292929;border-radius:15px;padding:16px;margin-bottom:11px}
+.lot-detail-breadcrumb{font-size:11px;color:#858585;margin-bottom:12px}
+.lot-detail-heading{font-size:21px;line-height:1.3;font-weight:750;margin:0 0 12px}
+.lot-detail-price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-top:1px solid #292929;border-bottom:1px solid #292929}
+.lot-detail-price{font-size:22px;font-weight:850;color:#f5f5f5}
+.lot-detail-caption{font-size:11px;color:#888}
+.lot-detail-description{font-size:13px;line-height:1.65;color:#c5c5c5;white-space:pre-wrap;overflow-wrap:anywhere}
+.lot-seller-card{display:flex;align-items:center;gap:11px;background:#151515;border:1px solid #292929;border-radius:14px;padding:13px;margin-bottom:12px}
+.lot-seller-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#303030;color:#fff;font-size:17px;font-weight:800}
+.lot-seller-info{min-width:0;flex:1}
+.lot-seller-name{font-size:13px;font-weight:750;overflow-wrap:anywhere}
+.lot-seller-nick{font-size:11px;color:#888;margin-top:3px}
+.lot-seller-link{background:#242424;border:1px solid #383838;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+.lot-detail-section-title{font-size:13px;font-weight:750;margin:4px 0 9px}
+#contactSellerButton{margin-top:4px}
+#publicProfileScreen .sub-body{padding:16px 14px 28px}
+.public-profile-head{display:flex;align-items:center;gap:13px;padding:17px;background:#151515;border:1px solid #292929;border-radius:15px;margin-bottom:14px}
+.public-profile-avatar{width:58px;height:58px;flex:0 0 58px;border-radius:50%;display:grid;place-items:center;background:#303030;font-size:23px;font-weight:800}
+.public-profile-name{font-size:17px;font-weight:800;overflow-wrap:anywhere}
+.public-profile-username{font-size:12px;color:#888;margin-top:4px}
+.public-profile-stats{display:flex;gap:8px;margin-bottom:15px}
+.public-profile-stat{flex:1;background:#151515;border:1px solid #292929;border-radius:11px;padding:11px}
+.public-profile-stat strong{display:block;font-size:17px}
+.public-profile-stat span{font-size:10px;color:#888}
+.public-profile-lot{width:100%;text-align:left;background:#151515;border:1px solid #292929;border-radius:12px;padding:12px;margin-bottom:8px}
+.public-profile-lot-title{font-size:13px;font-weight:700;line-height:1.4}
+.public-profile-lot-bottom{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px}
+.public-profile-lot-price{font-weight:800}
+
 /* DETAILS */
 
 .detail-category {
@@ -1235,23 +1266,48 @@ body.subscreen-open .bottom-nav {
 
   <div class="sub-body">
 
-    <div class="detail-category" id="detailCategory"></div>
-    <h1 class="detail-title" id="detailTitle"></h1>
-    <div class="detail-price" id="detailPrice"></div>
-
-    <div class="detail-card">
-      <h3>Опис пропозиції</h3>
-      <p id="detailDescription"></p>
+    <div class="lot-detail-panel">
+      <div class="lot-detail-breadcrumb" id="detailCategory"></div>
+      <h1 class="lot-detail-heading" id="detailTitle"></h1>
+      <div class="lot-detail-price-row">
+        <div>
+          <div class="lot-detail-price" id="detailPrice"></div>
+          <div class="lot-detail-caption">Ціна за пропозицію</div>
+        </div>
+        <div class="lot-detail-caption">FunPrice Marketplace</div>
+      </div>
     </div>
 
-    <div class="detail-card">
-      <h3>Інформація про продавця</h3>
-      <p id="detailSeller"></p>
+    <div class="lot-detail-panel">
+      <div class="lot-detail-section-title">Опис пропозиції</div>
+      <div class="lot-detail-description" id="detailDescription"></div>
+    </div>
+
+    <div class="lot-detail-section-title">Продавець</div>
+    <div class="lot-seller-card">
+      <div class="lot-seller-avatar" id="detailSellerAvatar">U</div>
+      <div class="lot-seller-info">
+        <div class="lot-seller-name" id="detailSellerName">Продавець</div>
+        <div class="lot-seller-nick" id="detailSellerNick"></div>
+      </div>
+      <button class="lot-seller-link" id="openSellerProfileButton" type="button">Профіль ›</button>
     </div>
 
   </div>
 </section>
 
+<!-- PUBLIC SELLER PROFILE -->
+<section class="sub-screen hidden" id="publicProfileScreen">
+  <div class="sub-header">
+    <button class="back-button" id="publicProfileBackButton" type="button">‹</button>
+    <div class="screen-heading">Профіль користувача</div>
+  </div>
+  <div class="sub-body">
+    <div id="publicProfileContent">
+      <div class="empty-state">Завантаження профілю…</div>
+    </div>
+  </div>
+</section>
 
 <!-- ADMIN MODERATION -->
 <section class="sub-screen hidden" id="moderationScreen">
@@ -2570,12 +2626,19 @@ updateNav(offersNav);
   function openLiveLot(lot) {
     if (!lot) return;
     activeLotForChat = lot;
-    document.getElementById('detailCategory').textContent = lot.gameName || 'Пропозиція';
+    document.getElementById('detailCategory').textContent = 'Каталог › ' + (lot.gameName || 'Інше');
     document.getElementById('detailTitle').textContent = lot.title || 'Без назви';
     document.getElementById('detailPrice').textContent = money(lot.priceMinor,lot.currency);
     document.getElementById('detailDescription').textContent = lot.description || 'Продавець не додав опис.';
-    const sellerParts = [lot.seller?.name,lot.seller?.username].filter(Boolean);
-    document.getElementById('detailSeller').textContent = sellerParts.join(' · ') || 'Продавець FunPrice';
+    const sellerName = lot.seller?.name || 'Продавець FunPrice';
+    const sellerUsername = lot.seller?.username || '';
+    document.getElementById('detailSellerName').textContent = sellerName;
+    document.getElementById('detailSellerNick').textContent = sellerUsername || 'Користувач FunPrice';
+    document.getElementById('detailSellerAvatar').textContent = Array.from(sellerName.trim())[0]?.toUpperCase() || 'U';
+    const profileButton = document.getElementById('openSellerProfileButton');
+    profileButton.disabled = !sellerUsername;
+    profileButton.style.opacity = sellerUsername ? '1' : '.45';
+    profileButton.onclick = () => sellerUsername && openPublicProfile(sellerUsername);
     let contact = document.getElementById('contactSellerButton');
     if (!contact) {
       contact = document.createElement('button');
@@ -2589,6 +2652,86 @@ updateNav(offersNav);
     openSubScreen('offerDetailScreen');
     const body = document.querySelector('#offerDetailScreen .sub-body');
     if (body) body.scrollTop = 0;
+  }
+
+  async function openPublicProfile(username) {
+    if (!username) return;
+    const content = document.getElementById('publicProfileContent');
+    content.innerHTML = '<div class="empty-state">Завантаження профілю…</div>';
+    openSubScreen('publicProfileScreen');
+    const body = document.querySelector('#publicProfileScreen .sub-body');
+    if (body) body.scrollTop = 0;
+    try {
+      const result = await call('getPublicProfile', { username: username.replace(/^@/, '') });
+      const profile = result.profile;
+      if (!profile) throw new Error('Профіль не знайдено.');
+      content.replaceChildren();
+      const head = document.createElement('div');
+      head.className = 'public-profile-head';
+      const avatar = document.createElement('div');
+      avatar.className = 'public-profile-avatar';
+      avatar.textContent = Array.from(profile.name || 'U')[0].toUpperCase();
+      const info = document.createElement('div');
+      const name = document.createElement('div');
+      name.className = 'public-profile-name';
+      name.textContent = profile.name || 'Користувач';
+      const nick = document.createElement('div');
+      nick.className = 'public-profile-username';
+      nick.textContent = profile.username || '';
+      info.append(name, nick);
+      head.append(avatar, info);
+      content.appendChild(head);
+
+      const stats = document.createElement('div');
+      stats.className = 'public-profile-stats';
+      const stat = document.createElement('div');
+      stat.className = 'public-profile-stat';
+      const count = document.createElement('strong');
+      count.textContent = String(result.lots?.length || 0);
+      const label = document.createElement('span');
+      label.textContent = 'Активні пропозиції';
+      stat.append(count, label);
+      stats.appendChild(stat);
+      content.appendChild(stats);
+
+      const heading = document.createElement('div');
+      heading.className = 'lot-detail-section-title';
+      heading.textContent = 'Пропозиції продавця';
+      content.appendChild(heading);
+      if (!result.lots?.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'У цього користувача поки немає активних пропозицій.';
+        content.appendChild(empty);
+      } else {
+        for (const lot of result.lots) {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'public-profile-lot';
+          const title = document.createElement('div');
+          title.className = 'public-profile-lot-title';
+          title.textContent = lot.title;
+          const bottom = document.createElement('div');
+          bottom.className = 'public-profile-lot-bottom';
+          const game = document.createElement('span');
+          game.className = 'lot-detail-caption';
+          game.textContent = lot.gameName || 'Пропозиція';
+          const price = document.createElement('span');
+          price.className = 'public-profile-lot-price';
+          price.textContent = money(lot.priceMinor, lot.currency);
+          bottom.append(game, price);
+          card.append(title, bottom);
+          card.onclick = () => openLiveLot(lot);
+          content.appendChild(card);
+        }
+      }
+    } catch (error) {
+      content.replaceChildren();
+      const message = document.createElement('div');
+      message.className = 'empty-state';
+      message.textContent = error.message || 'Не вдалося завантажити профіль.';
+      content.appendChild(message);
+    }
   }
 
   async function startConversation(lot) {
