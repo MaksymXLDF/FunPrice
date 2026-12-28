@@ -2397,7 +2397,8 @@ updateNav(offersNav);
 
   const money = (minor, currency) => {
     const amount = (Number(minor || 0) / 100).toFixed(2);
-    return currency === 'EUR' ? amount + ' €' : amount + ' 
+    const symbol = currency === 'EUR' ? ' €' : ' ' + String.fromCharCode(36);
+    return amount + symbol;
   };
   const timeText = seconds => new Date(Number(seconds || 0) * 1000)
     .toLocaleTimeString('uk-UA', {hour:'2-digit',minute:'2-digit'});
