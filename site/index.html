@@ -2478,16 +2478,23 @@ updateNav(offersNav);
   }
 
   function addAdminEntry() {
-    const support = document.getElementById('support');
-    if (!support || document.getElementById('adminOpenButton')) return;
+    const nav = document.getElementById('navInner');
+    if (!nav || document.getElementById('adminNavButton')) return;
     const button = document.createElement('button');
-    button.id = 'adminOpenButton';
-    button.className = 'primary-button';
-    button.style.marginTop = '16px';
-    button.textContent = '🛡 Модерація';
-    button.addEventListener('click', openModeration);
-    const card = support.querySelector('.support-card');
-    card?.appendChild(button);
+    button.id = 'adminNavButton';
+    button.type = 'button';
+    button.className = 'nav-button hidden';
+    button.innerHTML = '<span style="font-size:20px">🛡</span><span>Модерація</span>';
+    button.addEventListener('click', () => {
+      animateButton(button);
+      supportExpanded = false;
+      document.getElementById('supportNav').classList.add('hidden');
+      document.getElementById('otherNav').classList.remove('hidden');
+      button.classList.add('hidden');
+      updateNav(document.getElementById('otherNav'));
+      openModeration();
+    });
+    nav.insertBefore(button, document.getElementById('otherNav'));
   }
 
   function renderMarketplace() {
@@ -2812,6 +2819,26 @@ updateNav(offersNav);
   window.renderChats = loadLiveChats;
   window.renderProfile = () => { loadOwnLots(); };
   window.openModeration = openModeration;
+
+  window.toggleOther = function() {
+    animateButton(otherNav);
+    const adminButton = document.getElementById('adminNavButton');
+    if (supportExpanded) {
+      supportExpanded = false;
+      supportNav.classList.add('hidden');
+      if (adminButton) adminButton.classList.add('hidden');
+      otherNav.classList.remove('hidden');
+      updateNav(otherNav);
+      tgApp?.HapticFeedback?.selectionChanged?.();
+      return;
+    }
+    supportExpanded = true;
+    supportNav.classList.remove('hidden');
+    if (adminButton && isAdminUser) adminButton.classList.remove('hidden');
+    otherNav.classList.remove('hidden');
+    updateNav(otherNav);
+    tgApp?.HapticFeedback?.selectionChanged?.();
+  };
 
   const oldCloseChat = window.closeChat;
   window.closeChat = function() {
