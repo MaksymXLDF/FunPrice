@@ -1,8 +1,5 @@
-
 import { api } from 'sdk';
-
-// Перетворює фотографію на Base64,
-// щоб Mini App міг отримати її через JSON.
+import { syncTelegramUser, publicUser } from '../lib/auth.js';
 
 function toBase64(bytes) {
   const alphabet =
@@ -34,52 +31,56 @@ function toBase64(bytes) {
 }
 
 export default async function (input, ctx) {
-  // Telegram сам перевіряє initData.
-  // Беремо ID тільки з перевіреного контексту.
-  const user = ctx.initData?.user;
+  // Створюємо або оновлюємо користувача в базі.
+  const user = await syncTelegramUser(ctx);
 
-  if (!user?.id) {
-    return { avatar: null };
-  }
+  // У відповіді немає Telegram ID.
+  const profile = publicUser(user);
 
   try {
-    // Отримуємо останню фотографію користувача.
     const result = await api.getUserProfilePhotos({
-      user_id: user.id,
+      user_id: user.tgId,
       limit: 1
     });
 
     const sizes = result?.photos?.[0] || [];
 
     if (!sizes.length) {
-      return { avatar: null };
+      return {
+        avatar: null,
+        profile
+      };
     }
 
-    // Вибираємо найбільший доступний розмір.
     const photo = sizes.reduce((best, current) => {
       const currentArea = current.width * current.height;
       const bestArea = best.width * best.height;
 
-      return currentArea > bestArea ? current : best;
+      return currentArea > bestArea
+        ? current
+        : best;
     });
 
-    // Завантажуємо файл через Telegram Serverless SDK.
     const bytes = await api.getFileContent(photo.file_id);
 
     if (!bytes?.length) {
-      return { avatar: null };
+      return {
+        avatar: null,
+        profile
+      };
     }
 
     return {
       avatar: 'data:image/jpeg;base64,' + toBase64(bytes),
-      userId: user.id
+      profile
     };
 
   } catch (error) {
     console.error('FunPrice getAvatar error:', error);
 
     return {
-      avatar: null
+      avatar: null,
+      profile
     };
   }
 }
