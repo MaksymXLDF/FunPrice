@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   deploy:
-    name: Deploy to Telegram Serverless
+    name: Deploy FunPrice
     runs-on: ubuntu-latest
 
     env:
@@ -36,6 +36,10 @@ jobs:
         run: |
           npx --yes --package=@tgcloud/cli@0.3.0 tgcloud diff
 
-      - name: Deploy FunPrice
+      - name: Deploy all FunPrice modules
         run: |
-          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud push tgcloud/handlers/message.js tgcloud/endpoints/getAvatar.js site/
+          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud push tgcloud/ site/
+
+      - name: Apply safe database migrations
+        run: |
+          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud migrate --safe
