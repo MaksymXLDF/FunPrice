@@ -13,10 +13,14 @@ permissions:
 
 jobs:
   deploy:
+    name: Deploy to Telegram Serverless
     runs-on: ubuntu-latest
 
+    env:
+      TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+
     steps:
-      - name: Get repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -24,8 +28,14 @@ jobs:
         with:
           node-version: 22
 
-      - name: Deploy to Telegram Serverless
-        env:
-          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+      - name: Fetch Telegram deployment
         run: |
-          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud push
+          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud fetch
+
+      - name: Check differences
+        run: |
+          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud diff
+
+      - name: Deploy FunPrice
+        run: |
+          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud push tgcloud/handlers/message.js site/
