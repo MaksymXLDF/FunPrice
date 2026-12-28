@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Fetch Telegram deployment
+      - name: Fetch Telegram state
         run: |
           npx --yes --package=@tgcloud/cli@0.3.0 tgcloud fetch
 
@@ -38,4 +38,4 @@ jobs:
 
       - name: Deploy FunPrice
         run: |
-          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud push tgcloud/handlers/message.js site/
+          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud push tgcloud/handlers/message.js tgcloud/endpoints/getAvatar.js site/
