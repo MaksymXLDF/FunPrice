@@ -7,6 +7,8 @@
 <meta name="theme-color" content="#080808">
 <title>FunPrice</title>
 
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 * {
   box-sizing: border-box;
@@ -15,9 +17,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-:root {
-  color-scheme: dark;
-}
+:root { color-scheme: dark; }
 
 body {
   background: #080808;
@@ -27,18 +27,9 @@ body {
   overflow-x: hidden;
 }
 
-button, input {
-  font: inherit;
-}
-
-button {
-  color: inherit;
-  cursor: pointer;
-}
-
-.hidden {
-  display: none !important;
-}
+button, input { font: inherit; }
+button { color: inherit; cursor: pointer; }
+.hidden { display: none !important; }
 
 .container {
   max-width: 500px;
@@ -67,14 +58,9 @@ header {
   border-radius: 20px;
 }
 
-.view {
-  display: block;
-  animation: none !important;
-}
+.view { display: block; }
 
-.welcome {
-  margin-bottom: 30px;
-}
+.welcome { margin-bottom: 30px; }
 
 .welcome h1 {
   font-size: 29px;
@@ -104,11 +90,9 @@ header {
   line-height: 1.6;
 }
 
-/* ЗАМОВЛЕННЯ */
+/* ORDERS */
 
-.orders-description {
-  margin-bottom: 24px;
-}
+.orders-description { margin-bottom: 24px; }
 
 .order-tabs {
   display: grid;
@@ -164,9 +148,7 @@ header {
   text-align: left;
 }
 
-.chat-row:active {
-  background: #151515;
-}
+.chat-row:active { background: #151515; }
 
 .avatar {
   width: 47px;
@@ -243,7 +225,7 @@ header {
   line-height: 1.6;
 }
 
-/* ПРОФІЛЬ */
+/* PROFILE */
 
 .profile-top {
   display: grid;
@@ -405,16 +387,7 @@ header {
   font-size: 12px;
 }
 
-.empty-offers {
-  padding: 24px;
-  border: 1px dashed #333;
-  border-radius: 16px;
-  text-align: center;
-  color: #777;
-  font-size: 13px;
-}
-
-/* НИЖНЯ ПАНЕЛЬ */
+/* BOTTOM NAV */
 
 .bottom-nav {
   position: fixed;
@@ -472,9 +445,7 @@ body.subscreen-open .bottom-nav {
   font-weight: 600;
 }
 
-.nav-button.active {
-  color: white;
-}
+.nav-button.active { color: white; }
 
 .nav-button svg {
   width: 21px;
@@ -486,7 +457,7 @@ body.subscreen-open .bottom-nav {
   stroke-linejoin: round;
 }
 
-/* ОКРЕМІ СТОРІНКИ */
+/* FULL SCREEN */
 
 .sub-screen,
 .chat-screen {
@@ -502,9 +473,7 @@ body.subscreen-open .bottom-nav {
   flex-direction: column;
 }
 
-.chat-screen {
-  z-index: 40;
-}
+.chat-screen { z-index: 40; }
 
 .sub-header,
 .chat-header {
@@ -577,16 +546,7 @@ body.subscreen-open .bottom-nav {
   white-space: pre-wrap;
 }
 
-.demo-notice {
-  color: #888;
-  background: #141414;
-  border-radius: 12px;
-  padding: 13px;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-/* ВІДГУКИ */
+/* REVIEWS */
 
 .review-summary {
   text-align: center;
@@ -636,7 +596,7 @@ body.subscreen-open .bottom-nav {
   line-height: 1.6;
 }
 
-/* ЧАТ */
+/* CHAT */
 
 .chat-header .avatar {
   width: 42px;
@@ -693,13 +653,8 @@ body.subscreen-open .bottom-nav {
   width: 100%;
 }
 
-.message-row.mine {
-  justify-content: flex-end;
-}
-
-.message-row.theirs {
-  justify-content: flex-start;
-}
+.message-row.mine { justify-content: flex-end; }
+.message-row.theirs { justify-content: flex-start; }
 
 .message-bubble {
   max-width: 82%;
@@ -750,9 +705,7 @@ body.subscreen-open .bottom-nav {
   font-size: 14px;
 }
 
-.message-input::placeholder {
-  color: #858585;
-}
+.message-input::placeholder { color: #858585; }
 
 .send-button {
   width: 43px;
@@ -766,9 +719,7 @@ body.subscreen-open .bottom-nav {
   font-weight: 700;
 }
 
-.send-button:disabled {
-  opacity: .55;
-}
+.send-button:disabled { opacity: .55; }
 
 @media (max-width: 360px) {
   .profile-top {
@@ -786,9 +737,7 @@ body.subscreen-open .bottom-nav {
     padding: 9px 7px;
   }
 
-  .rating-stars {
-    font-size: 15px;
-  }
+  .rating-stars { font-size: 15px; }
 }
 </style>
 </head>
@@ -802,10 +751,7 @@ body.subscreen-open .bottom-nav {
   <div class="beta">BETA</div>
 </header>
 
-<!-- ПРОПОЗИЦІЇ -->
-
 <section class="view" id="offers">
-
   <div class="welcome">
     <h1>Привіт! 👋</h1>
     <p class="description">
@@ -818,15 +764,10 @@ body.subscreen-open .bottom-nav {
     Тут будуть доступні пропозиції продавців FunPrice.
     Згодом додамо пошук, категорії та фільтри.
   </div>
-
 </section>
 
-<!-- ЗАМОВЛЕННЯ -->
-
 <section class="view hidden" id="orders">
-
   <h1 class="page-title">Мої замовлення</h1>
-
   <p class="description orders-description">
     Твої покупки, продажі та листування.
   </p>
@@ -844,12 +785,8 @@ body.subscreen-open .bottom-nav {
   </div>
 
   <div class="list-heading">Останні діалоги</div>
-
   <div class="chat-list" id="chatList"></div>
-
 </section>
-
-<!-- ПРОФІЛЬ -->
 
 <section class="view hidden" id="profile">
 
@@ -869,14 +806,9 @@ body.subscreen-open .bottom-nav {
     </div>
 
     <div class="profile-avatar-wrap">
-
       <img id="profileAvatar" class="hidden"
         alt="Фото профілю Telegram">
-
-      <div class="avatar-fallback" id="profileAvatarFallback">
-        F
-      </div>
-
+      <div class="avatar-fallback" id="profileAvatarFallback">F</div>
     </div>
 
     <button class="reviews-button"
@@ -892,14 +824,13 @@ body.subscreen-open .bottom-nav {
   </div>
 
   <h2 class="profile-section-title">Мої пропозиції</h2>
-
   <div class="my-offers" id="myOffers"></div>
 
 </section>
 
 </div>
 
-<!-- ДЕТАЛІ ПРОПОЗИЦІЇ -->
+<!-- ПРОПОЗИЦІЯ -->
 
 <section class="sub-screen hidden" id="offerDetailScreen">
 
@@ -909,7 +840,6 @@ body.subscreen-open .bottom-nav {
   </div>
 
   <div class="sub-body">
-
     <div class="detail-category" id="detailCategory"></div>
     <h1 class="detail-title" id="detailTitle"></h1>
     <div class="detail-price" id="detailPrice"></div>
@@ -923,26 +853,18 @@ body.subscreen-open .bottom-nav {
       <h3>Інформація про продавця</h3>
       <p id="detailSeller"></p>
     </div>
-
-    <div class="demo-notice">
-      Це демонстраційна пропозиція FunPrice.
-      Реальні оголошення підключимо до бази даних.
-    </div>
-
   </div>
 </section>
 
 <!-- ВІДГУКИ -->
 
 <section class="sub-screen hidden" id="reviewsScreen">
-
   <div class="sub-header">
     <button class="back-button" onclick="closeSubScreen()">‹</button>
     <div class="screen-heading">Відгуки продавця</div>
   </div>
 
   <div class="sub-body">
-
     <div class="review-summary">
       <div class="review-summary-score" id="reviewsAverage">?</div>
       <div class="review-summary-stars" id="reviewsStars">☆☆☆☆☆</div>
@@ -952,7 +874,6 @@ body.subscreen-open .bottom-nav {
     </div>
 
     <div id="reviewsList"></div>
-
   </div>
 </section>
 
@@ -961,7 +882,6 @@ body.subscreen-open .bottom-nav {
 <section class="chat-screen hidden" id="chatScreen">
 
   <div class="chat-header">
-
     <button class="back-button" onclick="closeChat()">‹</button>
 
     <div class="avatar" id="chatAvatar">A</div>
@@ -970,7 +890,6 @@ body.subscreen-open .bottom-nav {
       <div class="chat-header-name" id="chatName">Користувач</div>
       <div class="chat-header-type" id="chatType">Чат FunPrice</div>
     </div>
-
   </div>
 
   <div class="product-info">
@@ -985,7 +904,6 @@ body.subscreen-open .bottom-nav {
   <div class="messages" id="messages"></div>
 
   <form class="composer" id="messageForm">
-
     <input class="message-input"
       id="messageInput"
       type="text"
@@ -993,16 +911,12 @@ body.subscreen-open .bottom-nav {
       maxlength="2000"
       autocomplete="off">
 
-    <button class="send-button"
-      id="sendButton" type="submit">
+    <button class="send-button" id="sendButton" type="submit">
       ➤
     </button>
-
   </form>
 
 </section>
-
-<!-- НИЖНЯ НАВІГАЦІЯ -->
 
 <nav class="bottom-nav">
   <div class="nav-inner">
@@ -1010,7 +924,7 @@ body.subscreen-open .bottom-nav {
     <div class="nav-indicator" id="indicator"></div>
 
     <button class="nav-button active" type="button"
-      onclick="switchTab('offers', 0, this)">
+      onclick="switchTab('offers', 0)">
       <svg viewBox="0 0 24 24">
         <path d="M3 7h18l-2 14H5L3 7Z"/>
         <path d="M8 9V6a4 4 0 0 1 8 0v3"/>
@@ -1019,7 +933,7 @@ body.subscreen-open .bottom-nav {
     </button>
 
     <button class="nav-button" type="button"
-      onclick="switchTab('orders', 1, this)">
+      onclick="switchTab('orders', 1)">
       <svg viewBox="0 0 24 24">
         <path d="M7 3h10l4 4v14H3V3h4Z"/>
         <path d="M7 3v5h10V3M7 13h10M7 17h7"/>
@@ -1028,7 +942,7 @@ body.subscreen-open .bottom-nav {
     </button>
 
     <button class="nav-button" type="button"
-      onclick="switchTab('profile', 2, this)">
+      onclick="switchTab('profile', 2)">
       <svg viewBox="0 0 24 24">
         <circle cx="12" cy="8" r="4"/>
         <path d="M4 21a8 8 0 0 1 16 0"/>
@@ -1039,12 +953,7 @@ body.subscreen-open .bottom-nav {
   </div>
 </nav>
 
-<!-- Telegram SDK завантажуємо перед кодом програми -->
-
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-
 <script>
-
 /* TELEGRAM */
 
 const tg = window.Telegram?.WebApp || null;
@@ -1055,103 +964,105 @@ function setAvatarFallback(name) {
   const fallback = document.getElementById('profileAvatarFallback');
   const image = document.getElementById('profileAvatar');
 
-  const firstCharacter = Array.from(
-    (name || 'F').trim()
-  )[0] || 'F';
+  fallback.textContent =
+    Array.from((name || 'F').trim())[0]?.toUpperCase() || 'F';
 
-  fallback.textContent = firstCharacter.toUpperCase();
   fallback.classList.remove('hidden');
-
   image.classList.add('hidden');
-  image.removeAttribute('src');
+}
+
+function showAvatar(url) {
+  if (!url || typeof url !== 'string') return;
+
+  const image = document.getElementById('profileAvatar');
+  const fallback = document.getElementById('profileAvatarFallback');
+
+  image.onload = () => {
+    if (image.naturalWidth > 0) {
+      image.classList.remove('hidden');
+      fallback.classList.add('hidden');
+    }
+  };
+
+  image.onerror = () => {
+    image.classList.add('hidden');
+    fallback.classList.remove('hidden');
+  };
+
+  image.src = url;
+}
+
+function loadTelegramAvatar(user) {
+  if (!tg || !user) return;
+
+  const serverless = tg.Serverless;
+
+  if (typeof serverless?.call !== 'function') {
+    if (user.photo_url) showAvatar(user.photo_url);
+    console.warn('Telegram Serverless.call недоступний.');
+    return;
+  }
+
+  serverless.call('getAvatar', {}, (error, result) => {
+
+    if (!error && result?.avatar) {
+      showAvatar(result.avatar);
+      console.info('FunPrice: аватар отримано через Serverless.');
+      return;
+    }
+
+    // Резервний спосіб, якщо Endpoint не повернув фото.
+    if (user.photo_url) {
+      showAvatar(user.photo_url);
+    }
+
+    console.warn(
+      'FunPrice: сервер не повернув аватар.',
+      error || null
+    );
+
+  });
 }
 
 function initializeTelegram() {
-
   if (!tg) return;
 
   try {
-
     tg.ready();
     tg.expand();
 
     const user = tg.initDataUnsafe?.user;
 
-    if (!user) {
-      setAvatarFallback('FunPrice');
-      return;
+    if (user) {
+      profileDisplayName =
+        [user.first_name, user.last_name]
+          .filter(Boolean)
+          .join(' ') || 'Користувач';
+
+      document.getElementById('profileName').textContent =
+        profileDisplayName;
+
+      document.getElementById('profileUsername').textContent =
+        user.username ? '@' + user.username : 'Telegram користувач';
+
+      setAvatarFallback(profileDisplayName);
+
+      // Запит фото робиться до захищеного Endpoint Telegram.
+      loadTelegramAvatar(user);
     }
 
-    profileDisplayName =
-      [user.first_name, user.last_name]
-        .filter(Boolean)
-        .join(' ') || 'Користувач';
-
-    document.getElementById('profileName').textContent =
-      profileDisplayName;
-
-    document.getElementById('profileUsername').textContent =
-      user.username ? '@' + user.username : 'Telegram користувач';
-
-    // Спочатку показуємо правильну літеру.
-    // Вона залишиться, якщо Telegram не надав фотографію.
-
-    setAvatarFallback(profileDisplayName);
-
-    // Перевіряємо наявність фотографії.
-
-    const photoUrl = user.photo_url;
-
-    console.info(
-      'FunPrice: Telegram photo_url доступний:',
-      Boolean(photoUrl)
-    );
-
-    if (typeof photoUrl === 'string' &&
-        /^https?:\/\//i.test(photoUrl)) {
-
-      const image = document.getElementById('profileAvatar');
-      const fallback = document.getElementById('profileAvatarFallback');
-
-      image.onload = () => {
-
-        if (image.naturalWidth > 0) {
-          image.classList.remove('hidden');
-          fallback.classList.add('hidden');
-        } else {
-          setAvatarFallback(profileDisplayName);
-        }
-
-      };
-
-      image.onerror = () => {
-        setAvatarFallback(profileDisplayName);
-        console.warn('FunPrice: не вдалося завантажити фото Telegram');
-      };
-
-      image.referrerPolicy = 'no-referrer';
-      image.src = photoUrl;
-
-    }
-
-    if (tg.BackButton) {
-      tg.BackButton.onClick(handleTelegramBack);
-    }
+    tg.BackButton?.onClick(handleTelegramBack);
 
   } catch (error) {
-
-    console.error('FunPrice Telegram error:', error);
-    setAvatarFallback(profileDisplayName);
-
+    console.error('Telegram initialization error:', error);
   }
 }
 
 initializeTelegram();
 
-/* ДЕМО ПРОПОЗИЦІЇ */
+/* ПРОПОЗИЦІЇ */
 
 const myOffers = [
-
   {
     id: 'offer1',
     title: 'Minecraft Premium',
@@ -1159,11 +1070,10 @@ const myOffers = [
     price: '250 ₴',
     description:
       'Демонстраційна пропозиція Minecraft Premium.\n\n' +
-      'У цьому розділі надалі буде повний опис товару, ' +
-      'умови покупки, характеристики та інша інформація.\n\n' +
+      'Тут буде повний опис товару, умови покупки, характеристики ' +
+      'та інша інформація.\n\n' +
       'Перед покупкою можна буде зв’язатися з продавцем.'
   },
-
   {
     id: 'offer2',
     title: 'Discord Nitro — 1 місяць',
@@ -1171,10 +1081,8 @@ const myOffers = [
     price: '150 ₴',
     description:
       'Демонстраційна пропозиція Discord Nitro.\n\n' +
-      'Тут буде детальний опис послуги, термін дії, ' +
-      'умови передачі та інші подробиці.'
+      'Тут буде детальний опис послуги, термін дії та умови передачі.'
   }
-
 ];
 
 /* ВІДГУКИ */
@@ -1182,29 +1090,27 @@ const myOffers = [
 const myReviews = [];
 
 function getRating() {
-
   if (!myReviews.length) return null;
 
-  const total = myReviews.reduce(
-    (sum, review) => sum + Number(review.rating || 0),
-    0
-  );
-
-  return total / myReviews.length;
+  return myReviews.reduce(
+    (sum, review) => sum + Number(review.rating || 0), 0
+  ) / myReviews.length;
 }
 
 function getStars(rating) {
-
   if (rating === null) return '☆☆☆☆☆';
 
-  const rounded = Math.max(0, Math.min(5, Math.round(rating)));
+  const count = Math.max(0, Math.min(5, Math.round(rating)));
 
-  return '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
+  return '★'.repeat(count) + '☆'.repeat(5 - count);
 }
 
 /* ПРОФІЛЬ */
 
+let profileRendered = false;
+
 function renderProfile() {
+  if (profileRendered) return;
 
   const rating = getRating();
 
@@ -1218,28 +1124,23 @@ function renderProfile() {
     myReviews.length + ' відгуків';
 
   renderMyOffers();
+  profileRendered = true;
 }
 
 function renderMyOffers() {
-
   const container = document.getElementById('myOffers');
+  const fragment = document.createDocumentFragment();
 
   if (!myOffers.length) {
-
     const empty = document.createElement('div');
-    empty.className = 'empty-offers';
+    empty.className = 'empty-state';
     empty.textContent = 'У тебе поки що немає пропозицій.';
-
     container.replaceChildren(empty);
     return;
   }
 
-  const fragment = document.createDocumentFragment();
-
   myOffers.forEach(offer => {
-
     const card = document.createElement('button');
-
     card.type = 'button';
     card.className = 'my-offer-card';
 
@@ -1262,8 +1163,7 @@ function renderMyOffers() {
 
     const description = document.createElement('div');
     description.className = 'offer-card-description';
-    description.textContent =
-      offer.description.slice(0, 95) + '...';
+    description.textContent = offer.description.slice(0, 95) + '...';
 
     const bottom = document.createElement('div');
     bottom.className = 'offer-card-bottom';
@@ -1279,12 +1179,8 @@ function renderMyOffers() {
     bottom.append(price, more);
     card.append(top, title, description, bottom);
 
-    card.addEventListener('click', () => {
-      openOffer(offer.id);
-    });
-
+    card.addEventListener('click', () => openOffer(offer.id));
     fragment.appendChild(card);
-
   });
 
   container.replaceChildren(fragment);
@@ -1293,9 +1189,7 @@ function renderMyOffers() {
 /* ДЕТАЛІ ПРОПОЗИЦІЇ */
 
 function openOffer(id) {
-
   const offer = myOffers.find(item => item.id === id);
-
   if (!offer) return;
 
   document.getElementById('detailCategory').textContent = offer.category;
@@ -1310,14 +1204,12 @@ function openOffer(id) {
 /* ВІДГУКИ */
 
 function openReviews() {
-
   const rating = getRating();
 
   document.getElementById('reviewsAverage').textContent =
     rating === null ? '?' : rating.toFixed(1);
 
-  document.getElementById('reviewsStars').textContent =
-    getStars(rating);
+  document.getElementById('reviewsStars').textContent = getStars(rating);
 
   document.getElementById('reviewsCount').textContent =
     myReviews.length
@@ -1328,19 +1220,12 @@ function openReviews() {
   list.replaceChildren();
 
   if (!myReviews.length) {
-
     const empty = document.createElement('div');
     empty.className = 'empty-state';
     empty.textContent = 'У цього продавця ще немає відгуків.';
-
     list.appendChild(empty);
-
   } else {
-
-    const fragment = document.createDocumentFragment();
-
     myReviews.forEach(review => {
-
       const item = document.createElement('div');
       item.className = 'review-item';
 
@@ -1357,11 +1242,8 @@ function openReviews() {
       text.textContent = review.text || '';
 
       item.append(name, stars, text);
-      fragment.appendChild(item);
-
+      list.appendChild(item);
     });
-
-    list.appendChild(fragment);
   }
 
   openSubScreen('reviewsScreen');
@@ -1372,184 +1254,133 @@ function openReviews() {
 let activeSubScreen = null;
 
 function openSubScreen(id) {
-
   if (activeSubScreen) {
     document.getElementById(activeSubScreen).classList.add('hidden');
   }
 
   activeSubScreen = id;
-
   document.getElementById(id).classList.remove('hidden');
 
   document.body.classList.add('subscreen-open');
-
   tg?.BackButton?.show();
 }
 
 function closeSubScreen() {
-
   if (!activeSubScreen) return;
 
   document.getElementById(activeSubScreen).classList.add('hidden');
-
   activeSubScreen = null;
 
   document.body.classList.remove('subscreen-open');
-
   tg?.BackButton?.hide();
 }
 
 /* ДЕМО ЧАТИ */
 
 const defaultChats = {
-
   purchases: [
-
     {
-      id: 'p1',
-      name: 'Alex',
-      avatar: 'A',
-      product: 'Minecraft Premium',
-      lastMessage: 'Привіт! Ще актуально?',
-      time: '14:32',
-      updatedAt: 500,
-      unread: 1,
-      messages: [
-        {from:'them', text:'Привіт! Ще актуально?', time:'14:30'},
-        {from:'me', text:'Так, звичайно!', time:'14:31'},
-        {from:'them', text:'Я хотів би купити.', time:'14:32'}
+      id:'p1', name:'Alex', avatar:'A',
+      product:'Minecraft Premium',
+      lastMessage:'Привіт! Ще актуально?',
+      time:'14:32', updatedAt:500, unread:1,
+      messages:[
+        {from:'them',text:'Привіт! Ще актуально?',time:'14:30'},
+        {from:'me',text:'Так, звичайно!',time:'14:31'},
+        {from:'them',text:'Я хотів би купити.',time:'14:32'}
       ]
     },
-
     {
-      id: 'p2',
-      name: 'Danylo',
-      avatar: 'D',
-      product: 'Steam Account',
-      lastMessage: 'Яка ціна?',
-      time: '13:48',
-      updatedAt: 400,
-      unread: 0,
-      messages: [
-        {from:'me', text:'Добрий день!', time:'13:45'},
-        {from:'them', text:'Яка ціна?', time:'13:48'}
+      id:'p2', name:'Danylo', avatar:'D',
+      product:'Steam Account',
+      lastMessage:'Яка ціна?',
+      time:'13:48', updatedAt:400, unread:0,
+      messages:[
+        {from:'me',text:'Добрий день!',time:'13:45'},
+        {from:'them',text:'Яка ціна?',time:'13:48'}
       ]
     },
-
     {
-      id: 'p3',
-      name: 'Player',
-      avatar: 'P',
-      product: 'Discord Nitro',
-      lastMessage: 'Дякую!',
-      time: 'Вчора',
-      updatedAt: 300,
-      unread: 0,
-      messages: [
-        {from:'them', text:'Можна детальніше?', time:'Вчора'},
-        {from:'me', text:'Так, зараз розповім.', time:'Вчора'},
-        {from:'them', text:'Дякую!', time:'Вчора'}
+      id:'p3', name:'Player', avatar:'P',
+      product:'Discord Nitro',
+      lastMessage:'Дякую!',
+      time:'Вчора', updatedAt:300, unread:0,
+      messages:[
+        {from:'them',text:'Можна детальніше?',time:'Вчора'},
+        {from:'me',text:'Так, зараз розповім.',time:'Вчора'},
+        {from:'them',text:'Дякую!',time:'Вчора'}
       ]
     }
-
   ],
-
   sales: [
-
     {
-      id: 's1',
-      name: 'Max',
-      avatar: 'M',
-      product: 'Minecraft Premium',
-      lastMessage: 'Доброго дня, хочу придбати!',
-      time: '15:10',
-      updatedAt: 600,
-      unread: 2,
-      messages: [
-        {from:'them', text:'Доброго дня, хочу придбати!', time:'15:10'}
+      id:'s1', name:'Max', avatar:'M',
+      product:'Minecraft Premium',
+      lastMessage:'Доброго дня, хочу придбати!',
+      time:'15:10', updatedAt:600, unread:2,
+      messages:[
+        {from:'them',text:'Доброго дня, хочу придбати!',time:'15:10'}
       ]
     },
-
     {
-      id: 's2',
-      name: 'Andrii',
-      avatar: 'A',
-      product: 'Steam Account',
-      lastMessage: 'Ще продаєте?',
-      time: '12:20',
-      updatedAt: 350,
-      unread: 0,
-      messages: [
-        {from:'them', text:'Ще продаєте?', time:'12:20'}
+      id:'s2', name:'Andrii', avatar:'A',
+      product:'Steam Account',
+      lastMessage:'Ще продаєте?',
+      time:'12:20', updatedAt:350, unread:0,
+      messages:[
+        {from:'them',text:'Ще продаєте?',time:'12:20'}
       ]
     },
-
     {
-      id: 's3',
-      name: 'Nazar',
-      avatar: 'N',
-      product: 'Discord Nitro',
-      lastMessage: 'Можна замовити?',
-      time: 'Вчора',
-      updatedAt: 250,
-      unread: 0,
-      messages: [
-        {from:'them', text:'Можна замовити?', time:'Вчора'}
+      id:'s3', name:'Nazar', avatar:'N',
+      product:'Discord Nitro',
+      lastMessage:'Можна замовити?',
+      time:'Вчора', updatedAt:250, unread:0,
+      messages:[
+        {from:'them',text:'Можна замовити?',time:'Вчора'}
       ]
     }
-
   ]
-
 };
 
-/* ЛОКАЛЬНЕ ЗБЕРЕЖЕННЯ */
+/* LOCAL STORAGE */
 
-const CHAT_STORAGE_KEY = 'funprice_chats_v4';
-const COOLDOWN_STORAGE_KEY = 'funprice_last_message_v4';
+const CHAT_STORAGE_KEY = 'funprice_chats_v5';
+const COOLDOWN_STORAGE_KEY = 'funprice_last_message_v5';
 
 function cloneData(data) {
   return JSON.parse(JSON.stringify(data));
 }
 
 function loadChats() {
-
   try {
-
     const raw = localStorage.getItem(CHAT_STORAGE_KEY);
-
     if (!raw) return cloneData(defaultChats);
 
     const saved = JSON.parse(raw);
 
     return {
       purchases: Array.isArray(saved.purchases)
-        ? saved.purchases
-        : cloneData(defaultChats.purchases),
-
+        ? saved.purchases : cloneData(defaultChats.purchases),
       sales: Array.isArray(saved.sales)
-        ? saved.sales
-        : cloneData(defaultChats.sales)
+        ? saved.sales : cloneData(defaultChats.sales)
     };
-
-  } catch (error) {
-
+  } catch {
     return cloneData(defaultChats);
-
   }
 }
 
 let chatData = loadChats();
 
 function saveChats() {
-
   try {
     localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chatData));
   } catch (error) {
-    console.warn('FunPrice: помилка збереження чатів', error);
+    console.warn('Помилка збереження чатів:', error);
   }
 }
 
-/* АНТИСПАМ: 5 СЕКУНД */
+/* АНТИСПАМ */
 
 const MESSAGE_COOLDOWN = 5000;
 
@@ -1558,22 +1389,19 @@ let lastMessageSentAt = 0;
 try {
   lastMessageSentAt =
     Number(localStorage.getItem(COOLDOWN_STORAGE_KEY)) || 0;
-} catch (error) {}
+} catch {}
 
 let cooldownTimer = null;
 let activeChat = null;
 
 function refreshSendButton() {
-
   const button = document.getElementById('sendButton');
-
   if (!activeChat) return;
 
   const remaining =
     MESSAGE_COOLDOWN - (Date.now() - lastMessageSentAt);
 
   if (remaining <= 0) {
-
     button.disabled = false;
     button.textContent = '➤';
 
@@ -1594,7 +1422,6 @@ function refreshSendButton() {
 }
 
 function stopCooldownTimer() {
-
   if (cooldownTimer) {
     clearInterval(cooldownTimer);
     cooldownTimer = null;
@@ -1611,12 +1438,10 @@ const pages = {
 
 let currentPage = 'offers';
 
-function switchTab(page, index, button) {
-
+function switchTab(page, index) {
   if (!pages[page] || currentPage === page) return;
 
   if (activeChat) closeChat();
-
   if (activeSubScreen) closeSubScreen();
 
   pages[currentPage].classList.add('hidden');
@@ -1624,32 +1449,25 @@ function switchTab(page, index, button) {
 
   currentPage = page;
 
-  document.querySelectorAll('.nav-button').forEach((item, i) => {
-    item.classList.toggle('active', i === index);
+  document.querySelectorAll('.nav-button').forEach((button, i) => {
+    button.classList.toggle('active', i === index);
   });
 
   document.getElementById('indicator').style.transform =
     `translateX(${index * 100}%)`;
 
-  if (page === 'orders') {
-    renderChats();
-  }
-
-  if (page === 'profile') {
-    renderProfile();
-  }
+  if (page === 'orders') renderChats();
+  if (page === 'profile') renderProfile();
 
   tg?.HapticFeedback?.selectionChanged?.();
 }
 
-/* ПОКУПКИ / ПРОДАЖІ */
+/* PURCHASES / SALES */
 
 let activeOrderType = 'purchases';
 
 function setOrderType(type) {
-
   if (!['purchases', 'sales'].includes(type)) return;
-
   if (activeOrderType === type) return;
 
   activeOrderType = type;
@@ -1663,12 +1481,10 @@ function setOrderType(type) {
   renderChats();
 }
 
-/* СПИСОК ЧАТІВ */
+/* CHAT LIST */
 
 function renderChats() {
-
   const list = document.getElementById('chatList');
-
   const source = chatData[activeOrderType] || [];
 
   const recentChats = [...source]
@@ -1678,7 +1494,6 @@ function renderChats() {
   const fragment = document.createDocumentFragment();
 
   if (!recentChats.length) {
-
     const empty = document.createElement('div');
     empty.className = 'empty-state';
     empty.textContent =
@@ -1686,12 +1501,10 @@ function renderChats() {
 
     fragment.appendChild(empty);
     list.replaceChildren(fragment);
-
     return;
   }
 
   recentChats.forEach(chat => {
-
     const row = document.createElement('button');
     row.type = 'button';
     row.className = 'chat-row';
@@ -1723,20 +1536,16 @@ function renderChats() {
     const time = document.createElement('span');
     time.className = 'chat-time';
     time.textContent = chat.time;
-
     side.appendChild(time);
 
     if (chat.unread > 0) {
-
       const unread = document.createElement('span');
       unread.className = 'unread';
       unread.textContent = chat.unread;
-
       side.appendChild(unread);
     }
 
     row.append(avatar, content, side);
-
     row.addEventListener('click', () => openChat(chat));
 
     fragment.appendChild(row);
@@ -1745,10 +1554,9 @@ function renderChats() {
   list.replaceChildren(fragment);
 }
 
-/* ВІДКРИТТЯ ЧАТУ */
+/* CHAT SCREEN */
 
 function openChat(chat) {
-
   if (!chat) return;
 
   activeChat = chat;
@@ -1773,26 +1581,19 @@ function openChat(chat) {
   renderChats();
 
   document.getElementById('chatScreen').classList.remove('hidden');
-
   document.body.classList.add('chat-open');
 
   refreshSendButton();
-
   tg?.BackButton?.show();
 }
 
-/* ПОВІДОМЛЕННЯ */
-
 function renderMessages() {
-
   const box = document.getElementById('messages');
-
   if (!activeChat) return;
 
   const fragment = document.createDocumentFragment();
 
   activeChat.messages.forEach(message => {
-
     const row = document.createElement('div');
 
     row.className =
@@ -1812,21 +1613,16 @@ function renderMessages() {
     bubble.append(text, time);
     row.appendChild(bubble);
     fragment.appendChild(row);
-
   });
 
   box.replaceChildren(fragment);
   box.scrollTop = box.scrollHeight;
 }
 
-/* ВИХІД З ЧАТУ */
-
 function closeChat() {
-
   if (!activeChat) return;
 
   activeChat = null;
-
   stopCooldownTimer();
 
   document.getElementById('chatScreen').classList.add('hidden');
@@ -1837,10 +1633,9 @@ function closeChat() {
   renderChats();
 }
 
-/* ВІДПРАВКА ПОВІДОМЛЕНЬ */
+/* SEND MESSAGE */
 
 function formatNow() {
-
   return new Date().toLocaleTimeString('uk-UA', {
     hour: '2-digit',
     minute: '2-digit'
@@ -1849,7 +1644,6 @@ function formatNow() {
 
 document.getElementById('messageForm')
   .addEventListener('submit', event => {
-
     event.preventDefault();
 
     if (!activeChat) return;
@@ -1886,10 +1680,9 @@ document.getElementById('messageForm')
         COOLDOWN_STORAGE_KEY,
         String(lastMessageSentAt)
       );
-    } catch (error) {}
+    } catch {}
 
     saveChats();
-
     input.value = '';
 
     renderMessages();
@@ -1897,13 +1690,11 @@ document.getElementById('messageForm')
     refreshSendButton();
 
     tg?.HapticFeedback?.impactOccurred?.('light');
-
   });
 
 /* TELEGRAM BACK BUTTON */
 
 function handleTelegramBack() {
-
   if (activeChat) {
     closeChat();
     return;
@@ -1911,11 +1702,10 @@ function handleTelegramBack() {
 
   if (activeSubScreen) {
     closeSubScreen();
-    return;
   }
-
 }
 
 </script>
+
 </body>
 </html>
