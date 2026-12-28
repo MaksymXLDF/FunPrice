@@ -2739,8 +2739,9 @@ updateNav(offersNav);
   document.getElementById('createLotForm').addEventListener('submit', async event => {
     event.preventDefault();
     event.stopImmediatePropagation();
+    const form = event.currentTarget;
     const error = document.getElementById('lotFormError');
-    const button = event.currentTarget.querySelector('button[type=submit]');
+    const button = form.querySelector('button[type=submit]');
     error.classList.add('hidden');
     button.disabled = true;
     try {
@@ -2751,7 +2752,7 @@ updateNav(offersNav);
         priceAmount:document.getElementById('lotPrice').value,
         currency:document.getElementById('lotCurrency').value
       });
-      event.currentTarget.reset();
+      form.reset();
       closeSubScreen();
       document.getElementById('profileNotice').textContent = result.message || 'Лот надіслано на модерацію.';
       document.getElementById('profileNotice').classList.remove('hidden');
