@@ -1,15 +1,14 @@
-
 name: Deploy FunPrice
 
 on:
-  push:
-    branches:
-      - main
-
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: funprice-deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -29,17 +28,10 @@ jobs:
           node-version: 22
 
       - name: Fetch Telegram state
-        run: |
-          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud fetch
+        run: npx --yes --package=@tgcloud/cli@0.3.0 tgcloud fetch
 
-      - name: Check differences
-        run: |
-          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud diff
-
-      - name: Deploy all FunPrice modules
-        run: |
-          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud push tgcloud/ site/
+      - name: Deploy all FunPrice files
+        run: npx --yes --package=@tgcloud/cli@0.3.0 tgcloud push
 
       - name: Apply safe database migrations
-        run: |
-          npx --yes --package=@tgcloud/cli@0.3.0 tgcloud migrate --safe
+        run: npx --yes --package=@tgcloud/cli@0.3.0 tgcloud migrate --safe
